@@ -1,0 +1,1204 @@
+{
+  "tracks": [
+    "AI Engineering",
+    "Data Analyst"
+  ],
+  "types": [
+    "Startups & AI specialists",
+    "Product companies",
+    "MNCs & services"
+  ],
+  "fields": [
+    "Generative AI",
+    "Machine learning",
+    "Computer vision",
+    "Conversational AI",
+    "AI infrastructure"
+  ],
+  "portals": [
+    {
+      "name": "Accenture",
+      "careersUrl": "https://www.accenture.com/in-en/careers",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Adobe",
+      "careersUrl": "https://careers.adobe.com/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Amazon",
+      "careersUrl": "https://www.amazon.jobs/en/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "internship": {
+        "url": "https://www.amazon.jobs/content/en/career-programs/university/internships-for-students",
+        "tracks": [
+          "AI Engineering",
+          "Data Analyst"
+        ],
+        "eligibility": "Rising seniors and recent graduates; undergraduate, master's or doctorate degree requirements vary by role."
+      }
+    },
+    {
+      "name": "AMD",
+      "careersUrl": "https://careers.amd.com/careers-home",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Apple",
+      "careersUrl": "https://jobs.apple.com/en-in/search",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Arm",
+      "careersUrl": "https://careers.arm.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Arya.ai",
+      "careersUrl": "https://arya.ai/careers",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Atlassian",
+      "careersUrl": "https://www.atlassian.com/company/careers",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Atomicwork",
+      "careersUrl": "https://www.atomicwork.com/company/careers",
+      "focus": "Generative AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Birlasoft",
+      "careersUrl": "https://www.birlasoft.com/company/careers",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Bosch",
+      "careersUrl": "https://www.bosch.in/careers/",
+      "focus": "Computer vision",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "BrowserStack",
+      "careersUrl": "https://www.browserstack.com/careers",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "C5i (Course5 Intelligence)",
+      "careersUrl": "https://www.c5i.ai/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Capgemini",
+      "careersUrl": "https://www.capgemini.com/careers/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Celebal Technologies",
+      "careersUrl": "https://celebaltech.com/careers",
+      "focus": "Generative AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Cisco",
+      "careersUrl": "https://jobs.cisco.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Coforge",
+      "careersUrl": "https://www.coforge.com/careers",
+      "focus": "Machine learning",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Cognizant",
+      "careersUrl": "https://careers.cognizant.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Confluent",
+      "careersUrl": "https://careers.confluent.io/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "CRED",
+      "careersUrl": "https://careers.cred.club/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "CrowdStrike",
+      "careersUrl": "https://www.crowdstrike.com/en-us/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Databricks",
+      "careersUrl": "https://www.databricks.com/company/careers/open-positions",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Dell Technologies",
+      "careersUrl": "https://jobs.dell.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Deloitte",
+      "careersUrl": "https://www.deloitte.com/in/en/careers.html",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Dream11",
+      "careersUrl": "https://www.dreamsports.group/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Druva",
+      "careersUrl": "https://www.druva.com/about/careers",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Eightfold AI",
+      "careersUrl": "https://eightfold.ai/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Elastic",
+      "careersUrl": "https://www.elastic.co/careers",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Entropik",
+      "careersUrl": "https://www.entropik.io/careers",
+      "focus": "Computer vision",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "EPAM",
+      "careersUrl": "https://www.epam.com/careers",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "EXL",
+      "careersUrl": "https://www.exlservice.com/careers",
+      "focus": "Machine learning",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "EY",
+      "careersUrl": "https://careers.ey.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Flipkart",
+      "careersUrl": "https://www.flipkartcareers.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Fractal",
+      "careersUrl": "https://fractal.ai/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Freshworks",
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "focus": "Conversational AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Gainsight",
+      "careersUrl": "https://www.gainsight.com/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Genpact",
+      "careersUrl": "https://www.genpact.com/careers",
+      "focus": "Machine learning",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Globant",
+      "careersUrl": "https://career.globant.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Gnani.ai",
+      "careersUrl": "https://www.gnani.ai/careers/",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Google",
+      "careersUrl": "https://www.google.com/about/careers/applications/jobs/results/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Haptik",
+      "careersUrl": "https://www.haptik.ai/careers",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "HCLTech",
+      "careersUrl": "https://careers.hcltech.com/go/India/9553955/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "careersUrl": "https://careers.hpe.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Hexaware",
+      "careersUrl": "https://hexaware.com/careers/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "HP",
+      "careersUrl": "https://jobs.hp.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "IBM",
+      "careersUrl": "https://www.ibm.com/careers/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "internship": {
+        "url": "https://www.ibm.com/careers/internships",
+        "tracks": [
+          "AI Engineering",
+          "Data Analyst"
+        ],
+        "eligibility": "Student internship programs; degree, location and graduation-year requirements vary by role."
+      }
+    },
+    {
+      "name": "Icertis",
+      "careersUrl": "https://www.icertis.com/company/careers/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Infosys",
+      "careersUrl": "https://www.infosys.com/careers/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "internship": {
+        "url": "https://www.infosys.com/instep.html",
+        "tracks": [
+          "AI Engineering",
+          "Data Analyst"
+        ],
+        "eligibility": "InStep academic internship; university and project eligibility must be confirmed with the program."
+      }
+    },
+    {
+      "name": "InMobi",
+      "careersUrl": "https://www.inmobi.com/company/careers",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Innovaccer",
+      "careersUrl": "https://innovaccer.com/careers",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Intel",
+      "careersUrl": "https://jobs.intel.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Intuit",
+      "careersUrl": "https://www.intuit.com/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Kore.ai",
+      "careersUrl": "https://www.kore.ai/careers",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "KPMG",
+      "careersUrl": "https://kpmg.com/in/en/careers.html",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "LatentView Analytics",
+      "careersUrl": "https://www.latentview.com/career/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Leena AI",
+      "careersUrl": "https://leena.ai/careers",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Lenskart",
+      "careersUrl": "https://www.lenskart.com/careers",
+      "focus": "Computer vision",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "LinkedIn",
+      "careersUrl": "https://careers.linkedin.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "LTIMindtree",
+      "careersUrl": "https://www.ltimindtree.com/careers/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "LTTS",
+      "careersUrl": "https://www.ltts.com/careers",
+      "focus": "Computer vision",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Mad Street Den",
+      "careersUrl": "https://www.madstreetden.com/careers",
+      "focus": "Computer vision",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "MakeMyTrip",
+      "careersUrl": "https://careers.makemytrip.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Meesho",
+      "careersUrl": "https://www.meesho.io/jobs",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Meta",
+      "careersUrl": "https://www.metacareers.com/jobs/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "careersUrl": "https://careers.microsoft.com/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "careersUrl": "https://www.mongodb.com/company/careers",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Mphasis",
+      "careersUrl": "https://careers.mphasis.com/",
+      "focus": "Machine learning",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Myntra",
+      "careersUrl": "https://careers.myntra.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Nagarro",
+      "careersUrl": "https://www.nagarro.com/en/careers",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Nanonets",
+      "careersUrl": "https://nanonets.com/careers",
+      "focus": "Computer vision",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "NetApp",
+      "careersUrl": "https://careers.netapp.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Neysa",
+      "careersUrl": "https://neysa.ai/careers/",
+      "focus": "AI infrastructure",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "NTT DATA",
+      "careersUrl": "https://careers.nttdata.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Nutanix",
+      "careersUrl": "https://www.nutanix.com/company/careers",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Observe.AI",
+      "careersUrl": "https://www.observe.ai/careers",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Ola",
+      "careersUrl": "https://www.olacabs.com/careers",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Oracle",
+      "careersUrl": "https://careers.oracle.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Palo Alto Networks",
+      "careersUrl": "https://jobs.paloaltonetworks.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "PayPal",
+      "careersUrl": "https://careers.pypl.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Paytm",
+      "careersUrl": "https://paytm.com/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Persistent Systems",
+      "careersUrl": "https://www.persistent.com/careers/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "PhonePe",
+      "careersUrl": "https://www.phonepe.com/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Postman",
+      "careersUrl": "https://www.postman.com/company/careers/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Publicis Sapient",
+      "careersUrl": "https://careers.publicissapient.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "PwC",
+      "careersUrl": "https://www.pwc.in/careers.html",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Qualcomm",
+      "careersUrl": "https://careers.qualcomm.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Quantiphi",
+      "careersUrl": "https://quantiphi.com/careers/",
+      "focus": "Generative AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Qure.ai",
+      "careersUrl": "https://www.qure.ai/events/qurecareer",
+      "focus": "Computer vision",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Razorpay",
+      "careersUrl": "https://razorpay.com/jobs/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Rubrik",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Salesforce",
+      "careersUrl": "https://careers.salesforce.com/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Samsung",
+      "careersUrl": "https://research.samsung.com/careers",
+      "focus": "Computer vision",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "SAP",
+      "careersUrl": "https://jobs.sap.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Sarvam AI",
+      "careersUrl": "https://www.sarvam.ai/careers",
+      "focus": "Generative AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "ServiceNow",
+      "careersUrl": "https://careers.servicenow.com/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Siemens",
+      "careersUrl": "https://jobs.siemens.com/careers",
+      "focus": "AI infrastructure",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Sigmoid",
+      "careersUrl": "https://www.sigmoid.com/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Skit.ai",
+      "careersUrl": "https://skit.ai/careers/",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Snowflake",
+      "careersUrl": "https://careers.snowflake.com/",
+      "focus": "AI infrastructure",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Swiggy",
+      "careersUrl": "https://careers.swiggy.com/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "TCS",
+      "careersUrl": "https://www.tcs.com/careers/india",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "internship": {
+        "url": "https://www.tcs.com/careers/india/internship",
+        "tracks": [
+          "AI Engineering"
+        ],
+        "eligibility": "Research internships for PhD, MS, MTech or final-year BE/BTech students; a strong academic record is required."
+      }
+    },
+    {
+      "name": "Tech Mahindra",
+      "careersUrl": "https://careers.techmahindra.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "TheMathCompany",
+      "careersUrl": "https://mathco.com/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Thoughtworks",
+      "careersUrl": "https://www.thoughtworks.com/careers",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Tiger Analytics",
+      "careersUrl": "https://www.tigeranalytics.com/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Tredence",
+      "careersUrl": "https://www.tredence.com/careers",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Uber",
+      "careersUrl": "https://www.uber.com/global/en/careers/",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Uniphore",
+      "careersUrl": "https://www.uniphore.com/careers/",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Wadhwani AI",
+      "careersUrl": "https://www.wadhwaniai.org/careers/",
+      "focus": "Machine learning",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Walmart Global Tech",
+      "careersUrl": "https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Wipro",
+      "careersUrl": "https://careers.wipro.com/",
+      "focus": "Generative AI",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Yellow.ai",
+      "careersUrl": "https://yellow.ai/career/",
+      "focus": "Conversational AI",
+      "type": "Startups & AI specialists",
+      "tracks": [
+        "AI Engineering"
+      ]
+    },
+    {
+      "name": "Zensar",
+      "careersUrl": "https://www.zensar.com/careers",
+      "focus": "Machine learning",
+      "type": "MNCs & services",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Zoho",
+      "careersUrl": "https://www.zoho.com/careers/",
+      "focus": "Generative AI",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ]
+    },
+    {
+      "name": "Zscaler",
+      "careersUrl": "https://www.zscaler.com/careers",
+      "focus": "Machine learning",
+      "type": "Product companies",
+      "tracks": [
+        "AI Engineering"
+      ]
+    }
+  ],
+  "internships": {
+    "Amazon": {
+      "url": "https://www.amazon.jobs/content/en/career-programs/university/internships-for-students",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "eligibility": "Rising seniors and recent graduates; undergraduate, master's or doctorate degree requirements vary by role."
+    },
+    "IBM": {
+      "url": "https://www.ibm.com/careers/internships",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "eligibility": "Student internship programs; degree, location and graduation-year requirements vary by role."
+    },
+    "Infosys": {
+      "url": "https://www.infosys.com/instep.html",
+      "tracks": [
+        "AI Engineering",
+        "Data Analyst"
+      ],
+      "eligibility": "InStep academic internship; university and project eligibility must be confirmed with the program."
+    },
+    "TCS": {
+      "url": "https://www.tcs.com/careers/india/internship",
+      "tracks": [
+        "AI Engineering"
+      ],
+      "eligibility": "Research internships for PhD, MS, MTech or final-year BE/BTech students; a strong academic record is required."
+    }
+  }
+}
