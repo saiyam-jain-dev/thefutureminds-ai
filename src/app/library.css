@@ -1,0 +1,587 @@
+.library {
+  font:
+    400 16px/1.5 "IBM Plex Sans Variable",
+    sans-serif;
+  color: var(--ink);
+  padding-bottom: 68px;
+  background: #fffefa;
+}
+.libraryBanner {
+  background: #f1f6ff;
+  border-bottom: 1px solid #dce5f3;
+}
+.libraryBanner > .wrap,
+.shelfTitle,
+.shelfTitle > a,
+.book span,
+.catalogSearch,
+.catalogHits a,
+.directory a,
+.libraryReading span,
+.synopsis span {
+  display: flex;
+  align-items: center;
+}
+.libraryBanner > .wrap,
+.shelfTitle,
+.book span,
+.catalogHits a,
+.libraryReading span {
+  justify-content: space-between;
+}
+.libraryBanner > .wrap {
+  padding-block: 30px;
+  position: relative;
+}
+.libraryBanner > .wrap > div {
+  width: 56%;
+}
+.libraryBanner img {
+  position: absolute;
+  right: 1%;
+  width: 42%;
+  height: 100%;
+  object-fit: contain;
+}
+.library h1 {
+  font:
+    700 clamp(34px, 4vw, 56px)/1.12 Lora,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.library p {
+  color: #475973;
+  line-height: 1.5;
+  margin-top: 9px;
+}
+.libraryBanner p {
+  font-size: 17px;
+}
+.catalogSearch {
+  gap: 12px;
+  margin-top: 23px;
+  max-width: 550px;
+  padding: 0 16px;
+  border: 1px solid #b6c7e1;
+  box-shadow: 0 3px 5px #17305709;
+  background: white;
+  position: relative;
+  z-index: 3;
+  border-radius: 10px;
+  color: #425a80;
+}
+.catalogSearch:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #2158ff15;
+}
+.catalogSearch input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  height: 52px;
+  color: var(--ink);
+}
+.catalogSearch input::-webkit-search-cancel-button {
+  display: none;
+}
+.catalogSearch input::placeholder {
+  color: #576b85;
+}
+.catalogSearch kbd {
+  font: 14px var(--mono);
+  border: 1px solid #cfdae6;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.catalogHits {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -1px;
+  right: -1px;
+  max-height: min(49vh, 395px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #ccdaec;
+  border-radius: 9px;
+  box-shadow: 0 14px 34px #192b4730;
+}
+.catalogHits a,
+.catalogHits div {
+  padding: 10px 16px;
+  gap: 12px;
+}
+.catalogHits svg {
+  flex: none;
+}
+.catalogHits div,
+.catalogHits em {
+  display: block;
+  font:
+    400 14px "IBM Plex Sans Variable",
+    sans-serif;
+}
+.catalogHits b {
+  color: var(--ink);
+  font-weight: 550;
+}
+.catalogHits a:hover,
+.selectedHit {
+  background: #edf4ff;
+}
+.libraryFloor {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 5.5%;
+  padding: 37px 0 45px;
+}
+.library h2,
+.library h3 {
+  font-weight: 620;
+  letter-spacing: -0.038em;
+  line-height: 1.18;
+}
+.library h2 {
+  font-size: 29px;
+}
+.shelfTitle {
+  margin-bottom: 23px;
+}
+.shelfTitle > a,
+.synopsis span {
+  color: var(--blue);
+  gap: 6px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.library a:hover :is(h3, b),
+.shelfTitle h2 a:hover {
+  color: var(--blue);
+}
+.books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 6%;
+  padding: 0 3% 3px 1%;
+}
+.volume {
+  display: block;
+  container-type: inline-size;
+}
+.book {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 0.795;
+  background: var(--cover);
+  color: var(--print, #fffaf0);
+  border-radius: 3px 7px 7px 3px;
+  box-shadow:
+    inset 0 0 0 1px #07142620,
+    inset 0 2px 1px #fff3,
+    inset 0 -2px 2px #0002,
+    1px 2px 2px #0002,
+    3px 6px 8px #171c271c;
+  transition:
+    transform 0.23s,
+    box-shadow 0.23s;
+}
+.book:before,
+.book:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.book:after {
+  background: linear-gradient(
+    90deg,
+    #121e3838,
+    transparent 2%,
+    #ffffff29 4%,
+    #0a152d30 6%,
+    #ffffff30 6.8%,
+    transparent 10%
+  );
+  mix-blend-mode: hard-light;
+}
+.book:before {
+  background-image: url("/cloth.svg");
+  opacity: 0.19;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+.ink-frontend {
+  --cover: #204bcb;
+}
+.ink-ai {
+  --cover: #ffbd52;
+  --print: #36291e;
+}
+.ink-backend {
+  --cover: #00675b;
+}
+.ink-data {
+  --cover: #f07857;
+  --print: #2e2030;
+}
+.ink-fullstack {
+  --cover: #b4a7ef;
+  --print: #21194c;
+}
+.ink-dsa {
+  --cover: #26364e;
+  --print: #eaf4ff;
+}
+.book strong {
+  font:
+    650 12.5cqw/1.04 "IBM Plex Sans Variable",
+    sans-serif;
+  letter-spacing: -0.05em;
+  padding: 10% 2% 0 13%;
+  text-wrap: balance;
+}
+.book > svg {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  padding: 3% 0;
+}
+.book span {
+  font: 500 clamp(10px, 6.6cqw, 14px)/1 var(--mono);
+  margin: 0 9% 7% 13%;
+  border-top: 1px solid currentColor;
+  padding-top: 5%;
+}
+.book span svg {
+  width: 10cqw;
+  height: 10cqw;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .volume:hover .book {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow:
+      0 3px 4px #0002,
+      3px 13px 14px #111c3233;
+  }
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+}
+.directory a {
+  gap: 13px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e3e3de;
+  min-height: 100px;
+}
+.directory b {
+  display: block;
+  line-height: 1.23;
+  font-weight: 610;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.directory em {
+  display: block;
+  color: #586575;
+  font-size: 14px;
+  line-height: 1.33;
+  font-style: normal;
+  margin-top: 4px;
+}
+.glyph {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+}
+.glyph.blue {
+  color: #214fcc;
+  background: #e4eeff;
+}
+.glyph.green {
+  color: #047363;
+  background: #d9f4ea;
+}
+.glyph.orange {
+  color: #b7520f;
+  background: #ffead0;
+}
+.glyph.purple {
+  color: #7041b0;
+  background: #efe7ff;
+}
+.glyph.rose {
+  color: #be3d4b;
+  background: #ffe5e8;
+}
+.libraryFloor section + section {
+  display: flex;
+  flex-direction: column;
+}
+.libraryFloor .directory {
+  flex: 1;
+}
+.libraryFloor .directory a:nth-last-child(-n + 2) {
+  border: 0;
+}
+.libraryReading {
+  padding-top: 32px;
+  border-top: 1px solid #d6d9dd;
+}
+.libraryReading > div + div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+}
+.libraryReading span {
+  font: 500 13px var(--mono);
+  color: var(--blue);
+  margin: 10px 0;
+}
+.libraryReading h3 {
+  font-size: 23px;
+}
+.resourcesPage .directory {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0 54px;
+}
+.mapPage {
+  padding-top: 42px;
+}
+.mapPage > div > p {
+  max-width: 620px;
+}
+.fullShelf {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  margin: 38px 0;
+}
+.fullShelf .volume {
+  display: grid;
+  grid-template-columns: 32% auto;
+  align-items: center;
+  gap: 6%;
+}
+.fullShelf .book {
+  container-type: inline-size;
+}
+.fullShelf .synopsis h2 {
+  font-size: 24px;
+}
+.synopsis span {
+  margin-top: 16px;
+}
+@media (max-width: 1150px) {
+  .libraryFloor {
+    gap: 4%;
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .directory b {
+    font-size: 16px;
+  }
+  .directory a {
+    min-height: 0;
+    gap: 10px;
+    padding: 13px 0;
+  }
+  .glyph {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .glyph svg {
+    width: 22px;
+  }
+  .books {
+    gap: 22px 4%;
+    padding-inline: 0;
+  }
+  .libraryBanner p {
+    font-size: 16px;
+    max-width: 420px;
+  }
+}
+@media (max-width: 940px) {
+  .libraryFloor {
+    display: block;
+    padding: 28px 0;
+  }
+  .libraryFloor section + section {
+    margin-top: 32px;
+  }
+  .libraryFloor .books {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2%;
+  }
+  .libraryFloor .book span {
+    font-size: 9px;
+  }
+  .resourcesPage .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .directory a {
+    padding: 20px 0;
+  }
+  .fullShelf {
+    grid-template-columns: 1fr;
+  }
+  .fullShelf .volume {
+    grid-template-columns: min(33%, 165px) auto;
+  }
+  .libraryReading > div + div {
+    display: block;
+  }
+  .libraryReading > div + div a {
+    display: block;
+    margin: 25px 0;
+  }
+}
+@media (max-width: 720px) {
+  .libraryFloor .books {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5%;
+  }
+  .libraryFloor .volume:nth-child(n + 4) {
+    display: none;
+  }
+  .libraryBanner > .wrap {
+    padding: 24px 0;
+  }
+  .libraryBanner > .wrap > div {
+    width: 100%;
+  }
+  .libraryBanner img {
+    top: 5%;
+    right: 0;
+    width: 38%;
+    height: 58%;
+  }
+  .libraryBanner p {
+    display: none;
+  }
+  .libraryBanner h1 {
+    max-width: 56%;
+    font-size: clamp(30px, 7.5vw, 40px);
+  }
+  .catalogSearch {
+    margin-top: 19px;
+    max-width: none;
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  .catalogSearch kbd {
+    display: none;
+  }
+  .catalogSearch input {
+    height: 46px;
+  }
+  .shelfTitle {
+    margin-bottom: 15px;
+  }
+  .library h2 {
+    font-size: 24px;
+  }
+  .shelfTitle > a {
+    font-size: 14px;
+  }
+  .libraryFloor section + section {
+    margin-top: 26px;
+  }
+  .libraryFloor .directory {
+    margin-top: -8px;
+  }
+  .directory {
+    column-gap: 4%;
+  }
+  .directory a {
+    padding: 16px 0;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .directory b {
+    font-size: 15px;
+  }
+  .directory em {
+    font-size: 13px;
+  }
+  .glyph {
+    width: 32px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .glyph svg {
+    width: 19px;
+  }
+  .fullShelf .synopsis h2 {
+    font-size: 20px;
+  }
+  .synopsis p,
+  .synopsis span {
+    font-size: 14px;
+  }
+  .libraryReading h3 {
+    font-size: 21px;
+  }
+  .resourcesPage .libraryBanner img {
+    height: 45%;
+  }
+  .resourcesPage .directory {
+    grid-template-columns: 1fr;
+  }
+  .resourcesPage .directory a {
+    align-items: center;
+    gap: 16px;
+  }
+  .resourcesPage .directory b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 480px) {
+  .libraryBanner h1 {
+    max-width: 63%;
+    font-size: 8vw;
+  }
+  .libraryBanner img {
+    width: 38%;
+    top: 4%;
+  }
+  .libraryFloor .directory em {
+    display: none;
+  }
+  .libraryFloor .directory a {
+    align-items: center;
+  }
+  .libraryFloor .book span {
+    font-size: 8px;
+  }
+  .fullShelf .book span {
+    font-size: 9px;
+  }
+  .mapPage h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 375px) {
+  .libraryFloor .directory b {
+    font-size: 14px;
+  }
+  .libraryFloor .directory .glyph {
+    width: 27px;
+    height: 31px;
+  }
+  .libraryFloor .directory a {
+    gap: 5px;
+  }
+  .catalogSearch input::placeholder {
+    font-size: 13px;
+  }
+}

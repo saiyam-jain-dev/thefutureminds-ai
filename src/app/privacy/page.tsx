@@ -1,13 +1,41 @@
-export default function PrivacyPage() {
+import Link from "next/link";
+export default function Privacy() {
   return (
-    <div className="pt-28 pb-20 bg-white min-h-screen">
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-4">
-        <span className="tag-brand inline-block">Legal</span>
-        <h1 className="font-manrope text-3xl font-black text-slate-950">Privacy Policy</h1>
-        <p className="text-sm text-slate-600 leading-relaxed">
-          TheFutureMinds.ai respects user privacy and stores session booking and profile contact
-          information solely to schedule and deliver 1:1 mentorship calls and payment receipts.
-        </p>
+    <div className="school">
+      <div className="wrap read bodyPad">
+        <small>The Future Minds</small>
+        <h1>Your study data</h1>
+        {process.env.NODE_ENV === "development" && (
+          <section>
+            <h2>Account and resume</h2>
+            <p>
+              We store your name, phone, email and password hash for your
+              account. Resume text is sent to the provider you select only when
+              you confirm sharing and generate a draft. Remove personal details
+              first.
+            </p>
+          </section>
+        )}
+        <section>
+          <h2>What stays in your browser</h2>
+          <p>
+            We use this browser’s local storage for your planner choices,
+            completed tasks, practice code, bookmarks and review history.
+            Clearing site data removes them. They do not sync between devices.
+          </p>
+        </section>
+        <section>
+          <h2>Mentorship and jobs</h2>
+          <p>
+            When you open WhatsApp, the link includes your draft text. Review it
+            before sending. Leave passwords and other private details out.
+            Samyak receives the message if you send it. Applications go to the
+            employer’s site and follow its policies.
+          </p>
+        </section>
+        <Link className="textLink" href="/placement-planner">
+          Back to planner →
+        </Link>
       </div>
     </div>
   );

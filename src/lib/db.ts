@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -11,8 +10,15 @@ const globalForDb = globalThis as unknown as {
   __tfmSqliteDb?: DatabaseSync;
 };
 
-function ensureColumn(db: DatabaseSync, table: string, colName: string, colDef: string): void {
-  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+function ensureColumn(
+  db: DatabaseSync,
+  table: string,
+  colName: string,
+  colDef: string,
+): void {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as {
+    name: string;
+  }[];
   if (!cols.some((c) => String(c.name) === colName)) {
     try {
       db.exec(`ALTER TABLE ${table} ADD COLUMN ${colName} ${colDef}`);
@@ -23,54 +29,41 @@ function ensureColumn(db: DatabaseSync, table: string, colName: string, colDef: 
   }
 }
 
-function quickPasswordHash(password: string): string {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${hash}`;
-}
-
 function seedInitialCatalog(db: DatabaseSync): void {
   const now = new Date().toISOString();
 
   // Platform defaults
   const setSetting = db.prepare(
-    "INSERT OR IGNORE INTO platform_settings (key, value, updated_at) VALUES (?, ?, ?)"
+    "INSERT OR IGNORE INTO platform_settings (key, value, updated_at) VALUES (?, ?, ?)",
   );
   setSetting.run("commission_percent", "20", now);
   setSetting.run("gateway_fee_percent", "2", now);
-  setSetting.run("payment_mode", process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET ? "razorpay" : "sandbox", now);
+  setSetting.run(
+    "payment_mode",
+    process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
+      ? "razorpay"
+      : "sandbox",
+    now,
+  );
   setSetting.run("razorpay_key_id", process.env.RAZORPAY_KEY_ID || "", now);
-  setSetting.run("razorpay_key_secret", process.env.RAZORPAY_KEY_SECRET || "", now);
+  setSetting.run(
+    "razorpay_key_secret",
+    process.env.RAZORPAY_KEY_SECRET || "",
+    now,
+  );
   setSetting.run("paytm_mid", process.env.PAYTM_MID || "", now);
-  setSetting.run("paytm_merchant_key", process.env.PAYTM_MERCHANT_KEY || "", now);
+  setSetting.run(
+    "paytm_merchant_key",
+    process.env.PAYTM_MERCHANT_KEY || "",
+    now,
+  );
   setSetting.run("paytm_env", "staging", now);
   setSetting.run("catalog_version", "1", now);
 
-  // Seed default Admin + Sample Mentor login if missing
-  const insertUser = db.prepare(
-    "INSERT OR IGNORE INTO users (id, name, email, password_hash, role, goal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
-  );
-  insertUser.run(
-    "usr_admin_tfm",
-    "Founder Admin",
-    "admin@thefutureminds.ai",
-    quickPasswordHash("Admin@2026"),
-    "admin",
-    "Platform Operations",
-    now
-  );
-  insertUser.run(
-    "usr_mentor_sachin",
-    "Sachin Rathee",
-    "sachin@thefutureminds.ai",
-    quickPasswordHash("Mentor@2026"),
-    "mentor",
-    "Cloud & DevOps Mentorship",
-    now
-  );
-
   // Seed mentors & services ONCE if empty
-  const mentorCountRow = db.prepare("SELECT COUNT(*) as c FROM mentors").get() as { c: number };
+  const mentorCountRow = db
+    .prepare("SELECT COUNT(*) as c FROM mentors")
+    .get() as { c: number };
   if (Number(mentorCountRow?.c || 0) === 0) {
     const insMentor = db.prepare(`
       INSERT OR IGNORE INTO mentors (
@@ -134,7 +127,9 @@ function seedInitialCatalog(db: DatabaseSync): void {
           m.id,
           m.slug,
           m.user?.name || "Mentor",
-          m.slug === "sachinrathee" ? "sachin@thefutureminds.ai" : `${m.slug}@thefutureminds.ai`,
+          m.slug === "sachinrathee"
+            ? "sachin@thefutureminds.ai"
+            : `${m.slug}@thefutureminds.ai`,
           m.headline || "Tech Mentor",
           m.bio || "",
           m.tags || "[]",
@@ -152,7 +147,7 @@ function seedInitialCatalog(db: DatabaseSync): void {
           m.isFeatured ? 1 : 0,
           m.isVerified ? 1 : 0,
           m.sessionsPerMonth ?? 4,
-          m.createdAt || now
+          m.createdAt || now,
         );
 
         for (const s of m.services || []) {
@@ -161,11 +156,13 @@ function seedInitialCatalog(db: DatabaseSync): void {
             m.slug,
             s.title,
             Number(s.price),
-            s.sellingPrice !== null && s.sellingPrice !== undefined ? Number(s.sellingPrice) : Number(s.price),
+            s.sellingPrice !== null && s.sellingPrice !== undefined
+              ? Number(s.sellingPrice)
+              : Number(s.price),
             s.duration ?? 30,
             s.sessionsPerMonth ?? null,
             s.type || "CALL",
-            now
+            now,
           );
         }
       }
@@ -177,7 +174,9 @@ function seedInitialCatalog(db: DatabaseSync): void {
   }
 
   // Seed jobs table ONCE if empty
-  const jobCountRow = db.prepare("SELECT COUNT(*) as c FROM jobs").get() as { c: number };
+  const jobCountRow = db.prepare("SELECT COUNT(*) as c FROM jobs").get() as {
+    c: number;
+  };
   if (Number(jobCountRow?.c || 0) === 0) {
     const insJob = db.prepare(`
       INSERT OR IGNORE INTO jobs (
@@ -205,7 +204,7 @@ function seedInitialCatalog(db: DatabaseSync): void {
           c.internship ? 1 : 0,
           c.internship?.url || "",
           c.internship?.eligibility || "",
-          now
+          now,
         );
       }
       db.exec("COMMIT");
@@ -216,7 +215,9 @@ function seedInitialCatalog(db: DatabaseSync): void {
   }
 
   // Seed blog posts ONCE if empty
-  const blogCountRow = db.prepare("SELECT COUNT(*) as c FROM blog_posts").get() as { c: number };
+  const blogCountRow = db
+    .prepare("SELECT COUNT(*) as c FROM blog_posts")
+    .get() as { c: number };
   if (Number(blogCountRow?.c || 0) === 0) {
     const insBlog = db.prepare(`
       INSERT OR IGNORE INTO blog_posts (
@@ -231,17 +232,20 @@ function seedInitialCatalog(db: DatabaseSync): void {
         datePublished: string;
         image: string;
       }>) {
-        const slug = post.url.split("/blog/").pop() || `article-${Math.random().toString(36).slice(2, 7)}`;
+        const slug =
+          post.url.split("/blog/").pop() ||
+          `article-${Math.random().toString(36).slice(2, 7)}`;
         const lower = post.headline.toLowerCase();
-        const category = lower.includes("ai") || lower.includes("ml")
-          ? "AI & ML"
-          : lower.includes("resume")
-            ? "Resume"
-            : lower.includes("salary")
-              ? "Salary"
-              : lower.includes("data")
-                ? "Data"
-                : "Interview";
+        const category =
+          lower.includes("ai") || lower.includes("ml")
+            ? "AI & ML"
+            : lower.includes("resume")
+              ? "Resume"
+              : lower.includes("salary")
+                ? "Salary"
+                : lower.includes("data")
+                  ? "Data"
+                  : "Interview";
         const content = [
           `Breaking into competitive product engineering, analytics, or AI teams starts with high-signal preparation rather than generic tutorial checklists.`,
           `Key Framework for ${post.headline}:\n- Quantify architecture impact with latency, throughput, accuracy, or cost metrics.\n- Structure behavioral & system design trade-offs cleanly using concrete constraints.\n- Benchmark your readiness in a 30-minute diagnostic mock before final interview loops.`,
@@ -257,7 +261,7 @@ function seedInitialCatalog(db: DatabaseSync): void {
           post.image,
           "TheFutureMinds.ai Editorial",
           5,
-          post.datePublished || now
+          post.datePublished || now,
         );
       }
       db.exec("COMMIT");
@@ -268,13 +272,17 @@ function seedInitialCatalog(db: DatabaseSync): void {
   }
 
   // Seed active workshop if empty
-  const wsRow = db.prepare("SELECT COUNT(*) as c FROM workshops").get() as { c: number };
+  const wsRow = db.prepare("SELECT COUNT(*) as c FROM workshops").get() as {
+    c: number;
+  };
   if (Number(wsRow?.c || 0) === 0) {
-    db.prepare(`
+    db.prepare(
+      `
       INSERT OR IGNORE INTO workshops (
         slug, title, subtitle, mentor_slug, mentor_name, mentor_role, schedule_label, duration_label, price_rupees, max_seats, active, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 120, 1, ?)
-    `).run(
+    `,
+    ).run(
       "ai-transition-2026",
       "How to Transition into AI in 2026",
       "Learn which AI role fits you, the exact skills hiring teams test, and a practical step-by-step portfolio roadmap straight from GenAI leads.",
@@ -282,13 +290,15 @@ function seedInitialCatalog(db: DatabaseSync): void {
       "Rajat Yadav",
       "Gen AI Lead Scientist @ MakeMyTrip (redBus)",
       "Upcoming Sunday at 8:00 PM IST",
-      "90 Minutes Live · Zoom",
-      now
+      "90 Minutes Live Â· Zoom",
+      now,
     );
   }
 
   // Seed success stories if empty
-  const stRow = db.prepare("SELECT COUNT(*) as c FROM success_stories").get() as { c: number };
+  const stRow = db
+    .prepare("SELECT COUNT(*) as c FROM success_stories")
+    .get() as { c: number };
   if (Number(stRow?.c || 0) === 0) {
     const insStory = db.prepare(`
       INSERT OR IGNORE INTO success_stories (
@@ -296,7 +306,16 @@ function seedInitialCatalog(db: DatabaseSync): void {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, 5, 1, ?)
     `);
     SUCCESS_STORIES.forEach((s, i) => {
-      insStory.run(`story_${i + 1}`, s.initials, s.name, s.subtitle, s.badge, s.badgeColor, s.quote, now);
+      insStory.run(
+        `story_${i + 1}`,
+        s.initials,
+        s.name,
+        s.subtitle,
+        s.badge,
+        s.badgeColor,
+        s.quote,
+        now,
+      );
     });
   }
 }
@@ -590,22 +609,78 @@ function initDatabase(): DatabaseSync {
       `);
 
       // Non-destructive column upgrades on existing orders & bookings
-      ensureColumn(db, "orders", "platform_fee_rupees", "INTEGER NOT NULL DEFAULT 0");
-      ensureColumn(db, "orders", "gateway_fee_rupees", "INTEGER NOT NULL DEFAULT 0");
-      ensureColumn(db, "orders", "mentor_earning_rupees", "INTEGER NOT NULL DEFAULT 0");
-      ensureColumn(db, "bookings", "platform_fee_rupees", "INTEGER NOT NULL DEFAULT 0");
-      ensureColumn(db, "bookings", "mentor_earning_rupees", "INTEGER NOT NULL DEFAULT 0");
+      ensureColumn(db, "users", "phone", "TEXT");
+      ensureColumn(
+        db,
+        "orders",
+        "platform_fee_rupees",
+        "INTEGER NOT NULL DEFAULT 0",
+      );
+      ensureColumn(
+        db,
+        "orders",
+        "gateway_fee_rupees",
+        "INTEGER NOT NULL DEFAULT 0",
+      );
+      ensureColumn(
+        db,
+        "orders",
+        "mentor_earning_rupees",
+        "INTEGER NOT NULL DEFAULT 0",
+      );
+      ensureColumn(
+        db,
+        "bookings",
+        "platform_fee_rupees",
+        "INTEGER NOT NULL DEFAULT 0",
+      );
+      ensureColumn(
+        db,
+        "bookings",
+        "mentor_earning_rupees",
+        "INTEGER NOT NULL DEFAULT 0",
+      );
 
       const seedCoupon = db.prepare(`
         INSERT OR IGNORE INTO coupons (code, discount_type, discount_value, min_amount, max_discount, description, active)
         VALUES (?, ?, ?, ?, ?, ?, 1)
       `);
-      seedCoupon.run("TFMFIRST", "FLAT", 20, 99, 20, "₹20 off on any ₹99 trial or 1:1 session");
-      seedCoupon.run("TFM50", "FLAT", 50, 199, 50, "Flat ₹50 off on sessions ₹199+");
-      seedCoupon.run("FUTURE20", "PERCENT", 20, 299, 400, "20% off up to ₹400 on mentorship plans");
-      seedCoupon.run("VIP100", "FLAT", 100, 999, 100, "₹100 instant off on monthly plans");
+      seedCoupon.run(
+        "TFMFIRST",
+        "FLAT",
+        20,
+        99,
+        20,
+        "â‚¹20 off on any â‚¹99 trial or 1:1 session",
+      );
+      seedCoupon.run(
+        "TFM50",
+        "FLAT",
+        50,
+        199,
+        50,
+        "Flat â‚¹50 off on sessions â‚¹199+",
+      );
+      seedCoupon.run(
+        "FUTURE20",
+        "PERCENT",
+        20,
+        299,
+        400,
+        "20% off up to â‚¹400 on mentorship plans",
+      );
+      seedCoupon.run(
+        "VIP100",
+        "FLAT",
+        100,
+        999,
+        100,
+        "â‚¹100 instant off on monthly plans",
+      );
 
-      const existingReviews = db.prepare("SELECT COUNT(*) as cnt FROM reviews").get() as { cnt: number };
+      const existingReviews = db
+        .prepare("SELECT COUNT(*) as cnt FROM reviews")
+        .get() as { cnt: number };
       if (Number(existingReviews?.cnt || 0) === 0) {
         const seedReview = db.prepare(`
           INSERT OR IGNORE INTO reviews (id, mentor_slug, reviewer_name, reviewer_email, rating, comment, verified, created_at)
@@ -619,7 +694,7 @@ function initDatabase(): DatabaseSync {
           "aarav@thefutureminds.ai",
           5,
           "Sachin broke down my Kubernetes CI/CD architecture in 30 minutes and spotted exact portfolio gaps that helped me clear two cloud SRE interviews.",
-          now
+          now,
         );
         seedReview.run(
           "rev_seed_2",
@@ -627,8 +702,8 @@ function initDatabase(): DatabaseSync {
           "Neha Verma",
           "neha@thefutureminds.ai",
           5,
-          "Actionable Terraform and observability roadmap. Worth far more than the ₹99 trial.",
-          now
+          "Actionable Terraform and observability roadmap. Worth far more than the â‚¹99 trial.",
+          now,
         );
         seedReview.run(
           "rev_seed_3",
@@ -637,7 +712,7 @@ function initDatabase(): DatabaseSync {
           "rohan@thefutureminds.ai",
           5,
           "Detailed GenAI RAG evaluation tips and clear honesty on how to transition from backend to LLM systems.",
-          now
+          now,
         );
       }
 
@@ -648,7 +723,12 @@ function initDatabase(): DatabaseSync {
       if ((!msg.includes("BUSY") && !msg.includes("locked")) || attempt === 5) {
         throw err;
       }
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60 * (attempt + 1));
+      Atomics.wait(
+        new Int32Array(new SharedArrayBuffer(4)),
+        0,
+        0,
+        60 * (attempt + 1),
+      );
     }
   }
 
@@ -674,7 +754,12 @@ export function withDbRetry<T>(fn: (db: DatabaseSync) => T, retries = 5): T {
       if (!msg.includes("BUSY") && !msg.includes("locked")) {
         throw err;
       }
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15 * (i + 1));
+      Atomics.wait(
+        new Int32Array(new SharedArrayBuffer(4)),
+        0,
+        0,
+        15 * (i + 1),
+      );
     }
   }
   throw lastErr;
@@ -683,11 +768,13 @@ export function withDbRetry<T>(fn: (db: DatabaseSync) => T, retries = 5): T {
 export function bumpCatalogVersion(): number {
   return withDbRetry((db) => {
     const row = db
-      .prepare("SELECT value FROM platform_settings WHERE key = 'catalog_version'")
+      .prepare(
+        "SELECT value FROM platform_settings WHERE key = 'catalog_version'",
+      )
       .get() as { value: string } | undefined;
     const next = Number(row?.value || 1) + 1;
     db.prepare(
-      "INSERT OR REPLACE INTO platform_settings (key, value, updated_at) VALUES ('catalog_version', ?, ?)"
+      "INSERT OR REPLACE INTO platform_settings (key, value, updated_at) VALUES ('catalog_version', ?, ?)",
     ).run(String(next), new Date().toISOString());
     return next;
   });

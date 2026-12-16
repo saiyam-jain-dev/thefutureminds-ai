@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/caveat";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
+import "./school.css";
+import "./library.css";
 import { Navbar } from "@/components/Navbar";
-
+import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
-  title: "TheFutureMinds.ai | 1:1 Career Mentorship with AI & Tech Experts",
+  title: {
+    default: "The Future Minds | Developer roadmaps and free learning resources",
+    template: "%s | The Future Minds",
+  },
   description:
-    "Connect with 129+ vetted engineers, AI/ML leads, and product mentors on TheFutureMinds.ai. Book 1:1 sessions, access AI job portals, and accelerate your tech career.",
+    "Explore free developer roadmaps, coding notes, interview questions, aptitude tests and entry-level jobs for students and freshers.",
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body className="antialiased bg-[#FAFBFD] text-slate-900">
+      <body>
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

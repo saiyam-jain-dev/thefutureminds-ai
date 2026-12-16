@@ -1,0 +1,46 @@
+name: Refresh employer listings
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['server/openings.mjs', 'server/job-text.mjs', '.github/workflows/jobs.yml']
+concurrency: employer-feed
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/job-text.test.mjs
+      - name: Restore existing public postings
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin job-feed; then
+            git fetch --depth=1 origin job-feed:refs/remotes/origin/job-feed
+            git show origin/job-feed:public-openings.json > data/openings.json
+          else
+            node -e "require('fs').writeFileSync('data/openings.json',JSON.stringify({time:0,rows:require('./src/data/public-openings.json')}))"
+          fi
+      - run: npm run jobs:refresh
+      - name: Publish only employer data
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/job-feed; then
+            git switch -c job-feed origin/job-feed
+          else
+            git switch --orphan job-feed
+          fi
+          cp data/openings.json public-openings.json
+          git add -- public-openings.json
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Refresh employer listings" -- public-openings.json
+          git push origin HEAD:refs/heads/job-feed

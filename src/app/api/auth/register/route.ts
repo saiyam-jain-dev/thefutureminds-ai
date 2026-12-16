@@ -17,32 +17,44 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const name = String(body.name || "").trim();
-    const email = String(body.email || "").trim().toLowerCase();
-    const password = String(body.password || "Welcome@123");
-    const role = body.role === "mentor" ? "mentor" : "mentee";
-    const goal = String(body.goal || "Crack SDE / Fullstack Interviews").trim();
+    const email = String(body.email || "")
+      .trim()
+      .toLowerCase();
+    const password = typeof body.password === "string" ? body.password : "";
+    const role = "mentee";
+    const goal = "Placement preparation";
+    const phone = String(body.phone || "").replace(/[ ()-]/g, "");
+    if (
+      !/^\+?[0-9]{8,15}$/.test(phone) ||
+      name.length > 100 ||
+      email.length > 254
+    )
+      return NextResponse.json(
+        { error: "Check your phone number and contact details." },
+        { status: 400 },
+      );
 
     if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Valid name and email address are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    if (password.length < 6) {
+    if (password.length < 8 || password.length > 256) {
       return NextResponse.json(
-        { error: "Password must be at least 6 characters" },
-        { status: 400 }
+        { error: "Password must be at least 8 characters" },
+        { status: 400 },
       );
     }
 
     const existing = withDbRetry((db) =>
-      db.prepare("SELECT id FROM users WHERE email = ?").get(email)
+      db.prepare("SELECT id FROM users WHERE email = ?").get(email),
     );
     if (existing) {
       return NextResponse.json(
         { error: "An account with this email already exists. Please sign in." },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
@@ -52,9 +64,9 @@ export async function POST(req: NextRequest) {
 
     withDbRetry((db) => {
       db.prepare(
-        `INSERT INTO users (id, name, email, password_hash, role, goal, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`
-      ).run(id, name, email, passwordHash, role, goal, now);
+        `INSERT INTO users (id, name, email, password_hash, role, goal, created_at, phone)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(id, name, email, passwordHash, role, goal, now, phone);
     });
 
     const { cookieValue, expiresAt } = createSessionForUser(id);
@@ -65,6 +77,9 @@ export async function POST(req: NextRequest) {
     attachSessionCookie(res, cookieValue, expiresAt);
     return res;
   } catch {
-    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid request payload" },
+      { status: 400 },
+    );
   }
 }

@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8" /><meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'none'"
+/><title>Practice runner</title>
+<script>
+  addEventListener(
+    "message",
+    (e) => {
+      if (e.source !== parent) return;
+      const { code, cases } = e.data;
+      const source =
+        '"use strict";\n' +
+        code +
+        "\n;onmessage=({data})=>{try{postMessage({values:data.map(x=>JSON.stringify(solve(x)))})}catch(err){postMessage({error:String(err)})}}";
+      const url = URL.createObjectURL(
+        new Blob([source], { type: "text/javascript" }),
+      );
+      const worker = new Worker(url);
+      URL.revokeObjectURL(url);
+      function finish(data) {
+        worker.terminate();
+        clearTimeout(timer);
+        parent.postMessage(data, "*");
+      }
+      const timer = setTimeout(
+        () =>
+          finish({ error: "Time limit exceeded. Check for an infinite loop." }),
+        1800,
+      );
+      worker.onmessage = (e) => finish(e.data);
+      worker.onerror = (e) =>
+        finish({ error: e.message || "Check your syntax." });
+      worker.postMessage(cases);
+    },
+    { once: true },
+  );
+</script>

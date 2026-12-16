@@ -1,0 +1,786 @@
+[
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Values and types",
+    "question": "What does typeof null return?",
+    "answers": [
+      "object",
+      "string",
+      "null",
+      "undefined"
+    ],
+    "why": "JavaScript kept a historical type tag for null. Check value === null explicitly before reading an object property.",
+    "example": "typeof null"
+  },
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Strict equality",
+    "question": "What is the result of 0 === false?",
+    "answers": [
+      "false",
+      "true",
+      "undefined",
+      "TypeError"
+    ],
+    "why": "Strict equality compares types before values. Numeric zero and Boolean false are both falsy but have different types.",
+    "example": "0 === false"
+  },
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Block scope",
+    "question": "What happens when you read a let variable before its declaration inside its own block?",
+    "answers": [
+      "ReferenceError",
+      "undefined",
+      "null",
+      "SyntaxError"
+    ],
+    "why": "The binding exists but stays uninitialised until the declaration runs. This interval is the temporal dead zone.",
+    "example": "{ console.log(n); let n = 3; }"
+  },
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Mutation",
+    "question": "What happens when a const array receives push(4)?",
+    "answers": [
+      "The array changes",
+      "TypeError",
+      "A copy is returned",
+      "The binding disappears"
+    ],
+    "why": "const prevents assigning a different array to the variable. It does not freeze the contents. push returns the new length.",
+    "example": "const a = [1]; a.push(4);"
+  },
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Array methods",
+    "question": "Which method creates an array of elements passing a predicate?",
+    "answers": [
+      "filter",
+      "map",
+      "find",
+      "some"
+    ],
+    "why": "filter keeps every match. find stops at the first match and some returns a Boolean. map transforms each position.",
+    "example": "[1,2,3].filter(n => n > 1)"
+  },
+  {
+    "topic": "JavaScript",
+    "level": "Basics",
+    "title": "Coercion",
+    "question": "What is the type of the result of 2 + \"3\"?",
+    "answers": [
+      "string",
+      "number",
+      "boolean",
+      "bigint"
+    ],
+    "why": "When one primitive operand is a string, addition concatenates. Convert form inputs explicitly before doing arithmetic.",
+    "example": "2 + \"3\""
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Mutable defaults",
+    "question": "What does a second call to f() return if f appends 1 to its default list and returns its length?",
+    "answers": [
+      "2",
+      "1",
+      "0",
+      "TypeError"
+    ],
+    "why": "Default arguments are evaluated at function definition time. Use None as the default and create a new list in the body to avoid sharing it.",
+    "example": "def f(a=[]): a.append(1); return len(a)"
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Slicing",
+    "question": "What does [2,4,6,8][1:3] return?",
+    "answers": [
+      "[4,6]",
+      "[2,4,6]",
+      "[4,6,8]",
+      "[2,4]"
+    ],
+    "why": "Slice starts are inclusive and stops exclusive. A list slice copies the selected references into a new list.",
+    "example": "[2,4,6,8][1:3]"
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Integer division",
+    "question": "What is -7 // 3 in Python?",
+    "answers": [
+      "−3",
+      "−2",
+      "2",
+      "3"
+    ],
+    "why": "Floor division rounds toward negative infinity. The remainder is 2 because −3 times 3 plus 2 equals −7.",
+    "example": "divmod(-7,3)"
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Comprehensions",
+    "question": "What is the sum of squares of even integers in range(5)?",
+    "answers": [
+      "20",
+      "30",
+      "4",
+      "16"
+    ],
+    "why": "range stops before 5. The even numbers are 0, 2 and 4. A generator allows sum to consume each result without a temporary list.",
+    "example": "sum(i*i for i in range(5) if i%2==0)"
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Hashability",
+    "question": "Which value can be a Python dictionary key?",
+    "answers": [
+      "A tuple of integers",
+      "A list",
+      "A set",
+      "A dictionary"
+    ],
+    "why": "A key needs a stable hash and equality comparison. A tuple is hashable only when its members are hashable.",
+    "example": "scores = {(2,3): 9}"
+  },
+  {
+    "topic": "Python",
+    "level": "Basics",
+    "title": "Generators",
+    "question": "What does yield do inside a Python generator?",
+    "answers": [
+      "Pauses and preserves state",
+      "Ends the process",
+      "Creates a thread",
+      "Restarts the function"
+    ],
+    "why": "Calling next resumes execution after the previous yield. An exhausted iterator raises StopIteration unless next receives a default.",
+    "example": "next((n*n for n in range(5)))"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Array access",
+    "question": "How many indexed reads find the fifth element of an array with known length at least five?",
+    "answers": [
+      "1",
+      "4",
+      "5",
+      "Depends on length"
+    ],
+    "why": "A contiguous array translates an index to a memory offset directly. A singly linked list instead needs a traversal from the head.",
+    "example": "items[4]"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Stack order",
+    "question": "Push 2, push 5, pop, push 7. What is now on top?",
+    "answers": [
+      "7",
+      "2",
+      "5",
+      "Empty"
+    ],
+    "why": "A stack removes the most recently added item. Undo history and nested delimiter checks use this ordering.",
+    "example": "[2,5] → [2] → [2,7]"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Queue order",
+    "question": "Enqueue A, B and C, then dequeue twice. What leaves second?",
+    "answers": [
+      "B",
+      "A",
+      "C",
+      "Nothing"
+    ],
+    "why": "A queue serves the oldest waiting entry. A circular buffer avoids shifting every remaining element after a removal.",
+    "example": "front → A B C"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Time bounds",
+    "question": "How many times can a positive integer 16 be halved exactly before reaching 1?",
+    "answers": [
+      "4",
+      "8",
+      "5",
+      "16"
+    ],
+    "why": "Halving gives 16, 8, 4, 2, 1. Count transitions, not values. This is the source of the logarithm in binary search.",
+    "example": "while (n > 1) n = Math.floor(n/2)"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Stable sorting",
+    "question": "What does a stable sort preserve?",
+    "answers": [
+      "Order of tied keys",
+      "All original positions",
+      "Constant extra space",
+      "Distinct values only"
+    ],
+    "why": "If records are sorted by name and then stably sorted by grade, names stay ordered within each grade. Stability says nothing about memory usage.",
+    "example": "A:80, B:80 → A:80, B:80"
+  },
+  {
+    "topic": "DSA",
+    "level": "Basics",
+    "title": "Space bounds",
+    "question": "What auxiliary space does an iterative scan with a single running maximum use?",
+    "answers": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "why": "The running maximum and index occupy a fixed number of machine words. Exclude the input itself when measuring auxiliary space.",
+    "example": "best = Math.max(best, n)"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Null handling",
+    "question": "Which expression counts every result row, including rows with null values?",
+    "answers": [
+      "COUNT(*)",
+      "COUNT(score)",
+      "SUM(score)",
+      "COUNT(DISTINCT score)"
+    ],
+    "why": "COUNT(column) skips nulls. A left join can produce a row with no matching right value, so pick the expression that represents what you intend to count.",
+    "example": "SELECT COUNT(*) FROM students"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Group filters",
+    "question": "Which clause can filter groups by aggregate count?",
+    "answers": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "LIMIT"
+    ],
+    "why": "WHERE filters the input rows before grouping. HAVING runs after groups are formed and can inspect aggregate values.",
+    "example": "GROUP BY team HAVING COUNT(*) > 2"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Join cardinality",
+    "question": "One student has three matching applications. How many rows does their inner join produce?",
+    "answers": [
+      "3",
+      "1",
+      "0",
+      "4"
+    ],
+    "why": "A join emits one row per matching pair. Joining another one-to-many table can multiply rows again. Aggregate before joining if you need one row per student.",
+    "example": "students JOIN applications ON students.id = student_id"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Composite indexes",
+    "question": "Which lookup usually benefits most from a B-tree index on (team, score)?",
+    "answers": [
+      "Team equality then score range",
+      "Only a name filter",
+      "Only an age filter",
+      "A leading wildcard on email"
+    ],
+    "why": "The index groups equal teams together and orders scores within each team. A range on score can then scan one continuous part of the tree.",
+    "example": "WHERE team = 4 AND score > 80"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Isolation",
+    "question": "What is a dirty read?",
+    "answers": [
+      "Reading uncommitted changes",
+      "Reading a stored backup",
+      "Using a cached query plan",
+      "Inserting a duplicate key"
+    ],
+    "why": "If a writer later rolls back, another transaction may already have acted on a value that never committed. Read committed prevents that specific anomaly.",
+    "example": "T1 updates → T2 reads → T1 rolls back"
+  },
+  {
+    "topic": "Databases",
+    "level": "Intermediate",
+    "title": "Window functions",
+    "question": "Which SQL function assigns the same rank to ties without leaving a gap?",
+    "answers": [
+      "DENSE_RANK",
+      "ROW_NUMBER",
+      "COUNT",
+      "LAG"
+    ],
+    "why": "DENSE_RANK increments once per distinct ordering value. RANK can skip a position after ties. ROW_NUMBER assigns each row a separate number.",
+    "example": "DENSE_RANK() OVER (ORDER BY score DESC)"
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "Promise scheduling",
+    "question": "Which runs first after synchronous code, a queued Promise callback or a zero-delay timer in the same browser task?",
+    "answers": [
+      "Promise callback",
+      "Timer",
+      "Always random",
+      "Both simultaneously"
+    ],
+    "why": "At the microtask checkpoint the browser drains pending promise reactions before starting another timer task. A long chain can delay rendering.",
+    "example": "Promise.resolve().then(log); setTimeout(tick,0)"
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "HTTP caching",
+    "question": "Which response tells a client its cached representation is still valid after a conditional GET?",
+    "answers": [
+      "304",
+      "201",
+      "401",
+      "409"
+    ],
+    "why": "Send the saved entity tag in If-None-Match. If it still matches, a 304 lets the browser reuse the saved body.",
+    "example": "If-None-Match: \"v7\""
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "CSS sizing",
+    "question": "A 200px border-box has 10px padding and 2px border per side. How wide is its content?",
+    "answers": [
+      "176px",
+      "200px",
+      "224px",
+      "180px"
+    ],
+    "why": "Border-box includes both borders and padding in the declared width. Subtract 12px from both the left and right.",
+    "example": "box-sizing: border-box"
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "React state",
+    "question": "Two queued setCount(c => c + 1) calls start at 3. What is the final count?",
+    "answers": [
+      "5",
+      "4",
+      "3",
+      "6"
+    ],
+    "why": "Each updater receives the pending value from the previous updater. Passing the captured count plus one twice would instead request the same replacement twice.",
+    "example": "setCount(c => c+1); setCount(c => c+1)"
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "Debouncing",
+    "question": "What delays a search until typing has paused?",
+    "answers": [
+      "Trailing debounce",
+      "Polling",
+      "Memoization",
+      "A synchronous loop"
+    ],
+    "why": "Cancel the old timer on each keystroke and schedule a new one. Still handle stale network responses when requests overlap.",
+    "example": "clearTimeout(t); t = setTimeout(search,300)"
+  },
+  {
+    "topic": "Web",
+    "level": "Intermediate",
+    "title": "Async errors",
+    "question": "How do you handle a rejected Promise inside an async function using try and catch?",
+    "answers": [
+      "Await it inside try",
+      "Return it without awaiting",
+      "Wrap it in an array",
+      "Convert it to a string"
+    ],
+    "why": "A rejection becomes a thrown exception at the await point. Returning the promise directly transfers rejection handling to the caller.",
+    "example": "try { await load() } catch (e) { retryLater() }"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "Virtual memory",
+    "question": "What maps a virtual page to a physical frame?",
+    "answers": [
+      "Page table",
+      "Call stack",
+      "Socket",
+      "File extension"
+    ],
+    "why": "A process sees virtual addresses. The processor translates them using page tables and caches recent translations in the TLB.",
+    "example": "virtual page + offset → frame + offset"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "Context switches",
+    "question": "What must be saved when switching away from a running thread?",
+    "answers": [
+      "Register state",
+      "Every byte of its heap",
+      "All disk files",
+      "The full executable"
+    ],
+    "why": "Saving registers including the instruction pointer lets a thread resume at the correct place. Cache disruption adds indirect cost.",
+    "example": "run A → save A → restore B"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "Mutual exclusion",
+    "question": "What prevents two threads from entering the same protected critical section concurrently?",
+    "answers": [
+      "Mutex",
+      "Timer",
+      "DNS resolver",
+      "Thread priority"
+    ],
+    "why": "Both paths must use the same lock. Hold it only around shared state and release it even when the operation fails.",
+    "example": "lock → update → unlock"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "Networking",
+    "question": "What does TCP provide to an application?",
+    "answers": [
+      "Ordered byte stream",
+      "Fixed message boundaries",
+      "Guaranteed delivery time",
+      "Multicast by default"
+    ],
+    "why": "TCP orders bytes and retransmits missing data. Applications still need framing, such as a length prefix, to identify complete messages.",
+    "example": "length + payload"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "DNS",
+    "question": "What controls how long a DNS answer can normally be cached?",
+    "answers": [
+      "TTL",
+      "Port number",
+      "HTTP status",
+      "Payload size"
+    ],
+    "why": "The time to live is a cache lifetime in seconds. Changing a record does not instantly flush previously cached answers.",
+    "example": "TTL 300 = five minutes"
+  },
+  {
+    "topic": "Systems",
+    "level": "Intermediate",
+    "title": "Scheduling",
+    "question": "What can starve a low-priority task?",
+    "answers": [
+      "Continuous higher-priority arrivals",
+      "A completed I/O request",
+      "A single context switch",
+      "An idle CPU"
+    ],
+    "why": "Strict priority may never select the low-priority queue. Aging increases the priority of waiting tasks over time.",
+    "example": "wait longer → higher priority"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Graph traversal",
+    "question": "Which algorithm finds minimum edge count in an unweighted graph?",
+    "answers": [
+      "BFS",
+      "Arbitrary DFS",
+      "Heap sort",
+      "Union by rank"
+    ],
+    "why": "A queue explores vertices one distance layer at a time. Mark nodes when enqueued to avoid duplicate entries in a dense graph.",
+    "example": "enqueue source → visit neighbours → visit their neighbours"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Negative weights",
+    "question": "Which algorithm handles negative edges when no reachable negative cycle exists?",
+    "answers": [
+      "Bellman-Ford",
+      "Ordinary Dijkstra",
+      "Kruskal",
+      "Binary search"
+    ],
+    "why": "Relax every edge up to V − 1 times. A further improvement indicates a reachable negative cycle, so some distances have no finite minimum.",
+    "example": "dist[v] = min(dist[v], dist[u] + w)"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Union find",
+    "question": "Which optimisation shortens future parent traversals during find?",
+    "answers": [
+      "Path compression",
+      "Linear probing",
+      "Memoized sorting",
+      "Topological order"
+    ],
+    "why": "Redirect nodes visited during find to their representative. Pair with union by size or rank for near-constant amortised time.",
+    "example": "parent[x] = find(parent[x])"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Topological sorting",
+    "question": "What prevents a directed graph from having a topological order?",
+    "answers": [
+      "A directed cycle",
+      "Multiple sources",
+      "An isolated vertex",
+      "Unequal edge weights"
+    ],
+    "why": "Peel off vertices of indegree zero. If vertices remain but none has zero indegree, the remaining dependencies include a cycle.",
+    "example": "A → B → C → A"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Range queries",
+    "question": "Which structure supports point updates and range minimum queries in logarithmic time?",
+    "answers": [
+      "Segment tree",
+      "Unsorted array alone",
+      "Single running sum",
+      "Simple queue"
+    ],
+    "why": "Store each interval minimum in a balanced tree. Update one path and combine fully covered intervals during a query.",
+    "example": "min(parent) = min(left, right)"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Knapsack",
+    "question": "Why traverse capacities backwards in one-dimensional 0/1 knapsack?",
+    "answers": [
+      "Avoid reusing the same item",
+      "Improve numerical precision",
+      "Sort the item values",
+      "Allow fractional items"
+    ],
+    "why": "A backwards scan reads states from before the current item was added. A forward scan can reuse the new state, modelling unbounded copies.",
+    "example": "dp[c] = max(dp[c], dp[c-w]+v)"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "Heap selection",
+    "question": "Which heap tracks the k largest values in a stream with O(k) space?",
+    "answers": [
+      "Min-heap of size k",
+      "Max-heap of size one",
+      "FIFO queue",
+      "Stack of k"
+    ],
+    "why": "Keep the smallest retained value at the root. A larger incoming value replaces it. Each replacement costs logarithmic time in k.",
+    "example": "if n > root: replace(root,n)"
+  },
+  {
+    "topic": "Algorithms",
+    "level": "Advanced",
+    "title": "String matching",
+    "question": "What lets KMP avoid restarting after a mismatch?",
+    "answers": [
+      "Prefix function",
+      "A priority queue",
+      "A suffix sum",
+      "A Bloom filter"
+    ],
+    "why": "The prefix function stores the length of the longest proper prefix that also ends the matched fragment. Fall back to that length without moving the text cursor back.",
+    "example": "prefix values for abab = [0,0,1,2]"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Caching",
+    "question": "What happens in a cache stampede?",
+    "answers": [
+      "Many misses trigger the same work",
+      "All requests are hits",
+      "A database becomes read-only",
+      "Two queues merge"
+    ],
+    "why": "When a popular key expires, coalesce concurrent misses behind one load. Add jitter to avoid synchronised expiry of many keys.",
+    "example": "100 misses → 1 load → 100 replies"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Delivery semantics",
+    "question": "What should an at-least-once consumer tolerate?",
+    "answers": [
+      "Duplicate messages",
+      "Only sorted IDs",
+      "No network failures",
+      "Exactly one delivery"
+    ],
+    "why": "Commit a processed event ID together with its business effect. A retry can check the ID and avoid applying the change twice.",
+    "example": "event 42 → commit → lost acknowledgement → event 42"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Consistency",
+    "question": "Which read needs special handling with asynchronous replicas?",
+    "answers": [
+      "Reading immediately after a write",
+      "Reading a constant",
+      "Parsing JSON",
+      "Checking a local variable"
+    ],
+    "why": "A replica can lag behind the primary. Route recent writers to the primary or wait for a known replication position to provide read-your-writes consistency.",
+    "example": "write primary → replica still behind"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Sharding",
+    "question": "Why does one popular tenant cause a hot shard?",
+    "answers": [
+      "Traffic concentrates on one partition",
+      "Every key is evenly spread",
+      "The schema lacks comments",
+      "Compression is enabled"
+    ],
+    "why": "Hashing tenant IDs balances tenant counts but cannot split one tenant. Add a sub-key or isolate unusually heavy tenants.",
+    "example": "partition = hash(tenant, bucket)"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Backpressure",
+    "question": "What should a producer do when a bounded queue fills?",
+    "answers": [
+      "Slow down or reject work",
+      "Allocate memory indefinitely",
+      "Retry immediately forever",
+      "Disable all timeouts"
+    ],
+    "why": "Bound the backlog so a stalled consumer cannot exhaust memory. Expose a retry signal or reduce upstream concurrency.",
+    "example": "queue full → wait or reject"
+  },
+  {
+    "topic": "System design",
+    "level": "Advanced",
+    "title": "Observability",
+    "question": "What does p99 response latency describe?",
+    "answers": [
+      "A threshold covering 99% of samples",
+      "The slowest single request",
+      "The arithmetic mean",
+      "The error rate"
+    ],
+    "why": "Averages can hide a slow tail. Use a latency distribution over the relevant time window and compare the same operation across deployments.",
+    "example": "p99 = 450 ms"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Class imbalance",
+    "question": "Which metric combines precision and recall via their harmonic mean?",
+    "answers": [
+      "F1",
+      "Accuracy",
+      "Mean squared error",
+      "R squared"
+    ],
+    "why": "A classifier can score high accuracy by ignoring a rare class. F1 penalises low precision or recall, but the operating threshold still depends on the cost of mistakes.",
+    "example": "F1 = 2PR / (P + R)"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Embeddings",
+    "question": "What does cosine similarity compare?",
+    "answers": [
+      "Vector direction",
+      "String length",
+      "Token count only",
+      "Absolute vector magnitude"
+    ],
+    "why": "Cosine divides the dot product by both lengths. Reject zero vectors. For unit vectors ranking by cosine is equivalent to ranking by dot product.",
+    "example": "cos(a,b) = dot(a,b)/(norm(a) norm(b))"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Retrieval",
+    "question": "What should you check first when the right document never reaches a RAG prompt?",
+    "answers": [
+      "Retrieval recall",
+      "Output font",
+      "Sampling temperature only",
+      "Answer punctuation"
+    ],
+    "why": "Label a small set of queries with relevant passages. Measure whether a relevant result appears in the top k before changing the generation prompt.",
+    "example": "Recall at k = relevant hits / relevant items"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Regularisation",
+    "question": "Which penalty encourages sparse linear coefficients?",
+    "answers": [
+      "L1",
+      "L2 only",
+      "Random shuffling",
+      "Increasing batch size"
+    ],
+    "why": "The absolute value penalty can push coefficients exactly to zero. Scale features before comparing penalty strengths across variables.",
+    "example": "loss + λ sum(abs(weights))"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Temporal validation",
+    "question": "How should a forecasting model separate training and evaluation?",
+    "answers": [
+      "Train on earlier dates",
+      "Randomly mix all dates",
+      "Use future labels in features",
+      "Test on the training split"
+    ],
+    "why": "Preserve time order so the test simulates future predictions. Fit all transformations inside each training window.",
+    "example": "train Jan to Sep → validate Oct"
+  },
+  {
+    "topic": "AI",
+    "level": "Advanced",
+    "title": "Model monitoring",
+    "question": "What changes during covariate shift?",
+    "answers": [
+      "Input distribution",
+      "Only the file name",
+      "Only the optimizer",
+      "The monitoring interval"
+    ],
+    "why": "A new user population may change feature frequencies. Compare recent feature distributions with the baseline, then check labelled outcomes to assess impact.",
+    "example": "P_train(X) differs from P_live(X)"
+  }
+]

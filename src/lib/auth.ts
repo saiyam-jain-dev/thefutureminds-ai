@@ -13,7 +13,8 @@ export interface AuthUser {
 }
 
 const SESSION_COOKIE = "tfm_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || "tfm_auth_hmac_secret_2026_v2";
+const SESSION_SECRET =
+  process.env.SESSION_SECRET || crypto.randomBytes(48).toString("hex");
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function hashPassword(password: string): string {
@@ -33,7 +34,10 @@ export function verifyPassword(password: string, stored: string): boolean {
 }
 
 function signToken(rawToken: string): string {
-  const sig = crypto.createHmac("sha256", SESSION_SECRET).update(rawToken).digest("hex");
+  const sig = crypto
+    .createHmac("sha256", SESSION_SECRET)
+    .update(rawToken)
+    .digest("hex");
   return `${rawToken}.${sig}`;
 }
 
@@ -42,28 +46,39 @@ function verifySignedToken(signed: string): string | null {
   if (dot <= 0) return null;
   const rawToken = signed.slice(0, dot);
   const sigHex = signed.slice(dot + 1);
-  const expectedHex = crypto.createHmac("sha256", SESSION_SECRET).update(rawToken).digest("hex");
+  const expectedHex = crypto
+    .createHmac("sha256", SESSION_SECRET)
+    .update(rawToken)
+    .digest("hex");
   const a = Buffer.from(sigHex, "utf8");
   const b = Buffer.from(expectedHex, "utf8");
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   return rawToken;
 }
 
-export function createSessionForUser(userId: string): { cookieValue: string; expiresAt: string } {
+export function createSessionForUser(userId: string): {
+  cookieValue: string;
+  expiresAt: string;
+} {
   const rawToken = crypto.randomBytes(24).toString("hex");
   const now = new Date();
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS).toISOString();
   withDbRetry((db) => {
     db.prepare(
-      "INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)"
+      "INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
     ).run(rawToken, userId, expiresAt, now.toISOString());
   });
   return { cookieValue: signToken(rawToken), expiresAt };
 }
 
-export function attachSessionCookie(res: NextResponse, cookieValue: string, expiresAt: string): void {
+export function attachSessionCookie(
+  res: NextResponse,
+  cookieValue: string,
+  expiresAt: string,
+): void {
   res.cookies.set(SESSION_COOKIE, cookieValue, {
     httpOnly: true,
+    secure: process.env.VERCEL === "1",
     sameSite: "lax",
     path: "/",
     expires: new Date(expiresAt),
@@ -73,6 +88,7 @@ export function attachSessionCookie(res: NextResponse, cookieValue: string, expi
 export function clearSessionCookie(res: NextResponse): void {
   res.cookies.set(SESSION_COOKIE, "", {
     httpOnly: true,
+    secure: process.env.VERCEL === "1",
     sameSite: "lax",
     path: "/",
     maxAge: 0,
@@ -88,7 +104,9 @@ export function revokeSessionToken(signedCookie: string | undefined): void {
   });
 }
 
-export function getUserFromCookieValue(signedCookie: string | undefined): AuthUser | null {
+export function getUserFromCookieValue(
+  signedCookie: string | undefined,
+): AuthUser | null {
   if (!signedCookie) return null;
   const rawToken = verifySignedToken(signedCookie);
   if (!rawToken) return null;
@@ -99,7 +117,7 @@ export function getUserFromCookieValue(signedCookie: string | undefined): AuthUs
         `SELECT u.id, u.name, u.email, u.role, u.goal, u.created_at, s.expires_at
          FROM sessions s
          JOIN users u ON u.id = s.user_id
-         WHERE s.token = ?`
+         WHERE s.token = ?`,
       )
       .get(rawToken) as
       | {
@@ -130,7 +148,9 @@ export function getUserFromCookieValue(signedCookie: string | undefined): AuthUs
   });
 }
 
-export async function getRequestSessionUser(req?: NextRequest): Promise<AuthUser | null> {
+export async function getRequestSessionUser(
+  req?: NextRequest,
+): Promise<AuthUser | null> {
   if (req) {
     return getUserFromCookieValue(req.cookies.get(SESSION_COOKIE)?.value);
   }

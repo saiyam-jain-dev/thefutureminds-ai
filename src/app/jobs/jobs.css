@@ -1,0 +1,788 @@
+.school.jobDesk {
+  background: #f7f9fc;
+  min-height: 77vh;
+  padding-bottom: 75px;
+  --edge: #dbe2ec;
+  --note: #51627a;
+  --soft: #f0f5ff;
+  --accent: #1746bf;
+  overflow-wrap: anywhere;
+}
+.jobDesk > .wrap {
+  width: min(1130px, 90%);
+}
+.jobDesk :is(h1, h2, h3) {
+  text-wrap: pretty;
+}
+.jobDesk h1 {
+  font:
+    700 clamp(34px, 3.5vw, 50px)/1.16 Lora,
+    Georgia,
+    serif;
+  letter-spacing: -0.046em;
+  margin: 0;
+}
+.jobDesk h2 {
+  font-size: 25px;
+  letter-spacing: -0.032em;
+}
+.jobDesk p {
+  color: var(--note);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.jobDesk :is(button, a):focus-visible {
+  outline: 3px solid #225be2;
+  outline-offset: 3px;
+}
+.jobsHeading,
+.jobTabs,
+.jobSearch,
+.jobCount,
+.jobCount > div,
+.jobCount label,
+.jobBy,
+.jobIconBtn,
+.cardBase,
+.cardBase b,
+.roleFacts,
+.roleFacts span,
+.additionalJobs,
+.companyDirectory a,
+.backBar,
+.applyBox dl div,
+.sendJob,
+.sendJob button,
+.reportJob,
+.editorActions,
+.provider,
+.agree {
+  display: flex;
+  align-items: center;
+}
+.jobsHeading,
+.jobCount,
+.cardBase,
+.backBar,
+.applyBox dl div,
+.provider {
+  justify-content: space-between;
+}
+.jobsHeading {
+  padding: 48px 0 31px;
+  gap: 26px;
+}
+.jobsHeading p,
+.editorHead p {
+  margin: 9px 0 0;
+  font-size: 17px;
+}
+.jobSearch {
+  background: white;
+  border: 1px solid #becbde;
+  border-radius: 10px;
+  width: min(40%, 425px);
+  padding: 0 15px;
+  gap: 11px;
+  color: var(--note);
+}
+.jobSearch:focus-within {
+  border-color: #2a53d1;
+  box-shadow: 0 0 0 3px #2454d218;
+}
+.jobSearch input {
+  color: var(--ink);
+  height: 50px;
+  min-width: 0;
+  flex: 1;
+  outline: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  padding: 0;
+}
+.jobSearch input::-webkit-search-cancel-button {
+  display: none;
+}
+.jobSearch input::placeholder {
+  color: #5d6e87;
+}
+.jobTabs {
+  border-bottom: 1px solid #cbd5e4;
+  gap: clamp(15px, 3vw, 41px);
+  flex-wrap: wrap;
+}
+.jobTabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  margin-bottom: -1px;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--note);
+  border-bottom: 3px solid transparent;
+}
+.jobTabs button:hover,
+.jobTabs [aria-pressed="true"] {
+  color: var(--accent);
+}
+.jobTabs [aria-pressed="true"] {
+  border-color: var(--blue);
+}
+.jobCount,
+.boardCount {
+  padding: 24px 0 18px;
+  gap: 12px;
+}
+.jobCount > div {
+  gap: 14px;
+}
+.jobCount strong {
+  font-size: 18px;
+  white-space: nowrap;
+}
+.jobCount span {
+  font-size: 14px;
+  color: var(--note);
+}
+.jobCount label {
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jobDesk input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+.jobCards,
+.companyDirectory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.jobCard,
+.companyDirectory a,
+.applyBox,
+.resumePaper,
+.resumeContext,
+.emptyJobs {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: 0 2px 3px #172b4b04;
+}
+.jobCard {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 22px 24px 0;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.jobCard:hover,
+.jobCard:focus-within,
+.companyDirectory a:hover {
+  border-color: #9db4e7;
+  box-shadow: 0 5px 17px #12397a0c;
+}
+.jobBy {
+  gap: 12px;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.jobBy b,
+.jobBy strong {
+  font-weight: 590;
+}
+.companyMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  background: #e3ebff;
+  color: #1848b2;
+  font:
+    750 20px/1 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  border-radius: 11px;
+}
+.tint1 {
+  background: #e3f4ef;
+  color: #106156;
+}
+.tint2 {
+  background: #ffe7e7;
+  color: #942338;
+}
+.tint3 {
+  background: #ede8ff;
+  color: #533093;
+}
+.tint4 {
+  background: #ffefd0;
+  color: #834109;
+}
+.tint5 {
+  background: #dff1fc;
+  color: #175b73;
+}
+.jobIconBtn {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  gap: 7px;
+  border: 1px solid var(--edge);
+  background: white;
+  border-radius: 9px;
+  min-height: 40px;
+  min-width: 40px;
+  justify-content: center;
+  color: var(--note);
+  font-size: 15px;
+  font-weight: 550;
+}
+.jobCard .jobIconBtn {
+  border-color: transparent;
+  margin-right: -7px;
+}
+.jobIconBtn:hover,
+.jobIconBtn[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.jobCard h2 {
+  margin: 15px 0 12px;
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.24;
+  font-weight: 610;
+}
+.jobCard h2 a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+}
+.jobCard:hover h2 a {
+  color: var(--accent);
+}
+.roleFacts {
+  gap: 9px 19px;
+  flex-wrap: wrap;
+  color: var(--note);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.roleFacts span {
+  gap: 6px;
+}
+.roleFacts svg,
+.reportJob svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.jobCard .roleFacts {
+  margin-bottom: 23px;
+}
+.cardBase {
+  margin-top: auto;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid #e7ebf2;
+}
+.cardBase span {
+  font: 500 12px var(--mono);
+  color: #586980;
+}
+.cardBase b {
+  gap: 6px;
+  font-weight: 570;
+  color: var(--accent);
+  font-size: 15px;
+}
+.companyDirectory {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.companyDirectory a {
+  gap: 12px;
+  padding: 14px;
+}
+.companyDirectory svg {
+  margin-left: auto;
+  flex: none;
+}
+.additionalJobs,
+.editorActions {
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.jobTracker {
+  max-width: 790px;
+  margin: 36px auto;
+}
+.emptyJobs {
+  padding: 34px;
+  text-align: center;
+}
+.emptyJobs p {
+  margin: 10px 0 16px;
+}
+.jobDesk .moreJobs {
+  display: flex;
+  margin: 24px auto;
+}
+.backBar {
+  padding: 23px 0;
+}
+.backBar .jobIconBtn {
+  padding: 7px 14px;
+}
+.vacancy,
+.resumeLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 31%);
+  column-gap: 5%;
+  align-items: start;
+}
+.roleTop {
+  padding: 10px 0 30px;
+  border-bottom: 1px solid #d5deed;
+}
+.roleTop h1 {
+  margin: 16px 0;
+  font-size: clamp(32px, 3.15vw, 46px);
+}
+.roleTop .roleFacts {
+  font-size: 16px;
+  gap: 10px 22px;
+}
+.roleTop .jobBy {
+  font-size: 21px;
+}
+.roleTop .companyMark {
+  width: 47px;
+  height: 47px;
+  font-size: 24px;
+}
+.jobDesk .payLine {
+  color: #006153;
+  font-weight: 550;
+  margin: 15px 0 0;
+}
+.applyBox,
+.resumeContext {
+  position: sticky;
+  top: 24px;
+  grid-row: 1/3;
+  grid-column: 2;
+  padding: 24px;
+}
+.jobDesk .btn {
+  border-radius: 9px;
+  gap: 9px;
+  line-height: 1.35;
+  text-align: center;
+  padding: 12px 16px;
+}
+.applyBox .btn {
+  width: 100%;
+}
+.applyBox .btn + .btn {
+  margin-top: 10px;
+}
+.applyBox p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+  text-align: center;
+}
+.jobShare,
+.applyBox dl {
+  padding-top: 18px;
+  margin-top: 20px;
+  border-top: 1px solid var(--edge);
+}
+.jobShare > span {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sendJob {
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.sendJob button {
+  flex: 1 0 auto;
+  max-width: 100%;
+  gap: 6px;
+  font-size: 14px;
+  justify-content: center;
+  background: #f2f5fa;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-weight: 560;
+}
+.sendJob button + button {
+  color: #106747;
+  background: #e4f6ed;
+}
+.sendJob button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.sendJob svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.applyBox dl div {
+  gap: 10px;
+  font-size: 14px;
+  color: var(--note);
+}
+.applyBox dl div + div {
+  margin-top: 10px;
+}
+.applyBox dd {
+  color: var(--ink);
+  font-weight: 530;
+}
+.jobBody {
+  grid-column: 1;
+  max-width: 72ch;
+}
+.jobBody section {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.jobBody h2 {
+  margin-bottom: 20px;
+}
+.jobText h3 {
+  margin: 22px 0 12px;
+  letter-spacing: -0.015em;
+  font-size: 19px;
+}
+.jobText p,
+.jobText li {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.65;
+  color: #2e425e;
+}
+.jobText p + p,
+.jobText ul + p,
+.jobText p + ul {
+  margin-top: 14px;
+}
+.jobText ul {
+  padding-left: 21px;
+  list-style: disc;
+}
+.jobText li {
+  padding-left: 4px;
+}
+.jobText li + li {
+  margin-top: 10px;
+}
+.jobText li::marker {
+  color: #3764c4;
+  font-size: 0.86em;
+}
+.reportJob {
+  gap: 8px;
+  color: var(--note);
+  font-size: 14px;
+  margin-top: 22px;
+  width: fit-content;
+}
+.reportJob:hover {
+  color: var(--blue);
+}
+.editorHead {
+  margin-bottom: 30px;
+}
+.resumeContext {
+  grid-row: auto;
+}
+.resumeContext h2 {
+  font-size: 22px;
+  margin: 18px 0 6px;
+}
+.resumeContext summary {
+  color: var(--accent);
+  font-weight: 550;
+  padding: 10px 0;
+}
+.resumeContext details {
+  border-top: 1px solid var(--edge);
+  margin-top: 17px;
+  padding-top: 5px;
+}
+.resumeContext[open],
+.resumeContext:has(details[open]) {
+  position: static;
+}
+.resumeContext :is(li, p) {
+  font-size: 15px;
+}
+.resumePaper {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(20px, 3vw, 32px);
+}
+.resumePaper label {
+  font-weight: 600;
+  font-size: 18px;
+}
+.resumePaper p {
+  margin: 5px 0 14px;
+}
+.resumePaper textarea {
+  display: block;
+  border: 1px solid #c2cfe1;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  background: #fbfcff;
+  padding: 16px;
+  border-radius: 9px;
+}
+.letterCount {
+  text-align: right;
+  font-size: 13px;
+  margin: 5px 0 12px;
+  color: var(--note);
+}
+.provider {
+  gap: 15px;
+  border-block: 1px solid var(--edge);
+  padding: 16px 0;
+}
+.provider select {
+  font-size: 16px;
+  border-radius: 7px;
+  padding: 7px 12px;
+  border: 1px solid #b6c6dd;
+  background: white;
+  font-weight: 500;
+}
+.resumePaper .agree {
+  align-items: flex-start;
+  gap: 11px;
+  font-weight: 400;
+  color: var(--note);
+  font-size: 15px;
+  margin-top: 19px;
+  cursor: pointer;
+}
+.agree input {
+  margin-top: 3px;
+}
+.resumePaper [role="alert"] {
+  color: #ac293b;
+}
+@media (max-width: 940px) {
+  .jobDesk > .wrap {
+    width: 92%;
+  }
+  .jobTabs {
+    gap: 14px;
+  }
+  .jobTabs button {
+    font-size: 15px;
+  }
+  .vacancy,
+  .resumeLayout {
+    column-gap: 3%;
+    grid-template-columns: minmax(0, 1fr) 293px;
+  }
+  .applyBox,
+  .resumeContext {
+    padding: 18px;
+  }
+  .companyDirectory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jobsHeading {
+    align-items: start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 34px 0 16px;
+  }
+  .jobSearch {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .jobDesk > .wrap {
+    width: 90%;
+  }
+  .jobTabs {
+    gap: 0 17px;
+  }
+  .jobTabs button svg {
+    display: none;
+  }
+  .jobTabs button {
+    font-size: 14px;
+  }
+  .jobCards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .jobCount > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .jobCount {
+    padding: 19px 0 14px;
+    align-items: flex-start;
+  }
+  .jobCount label {
+    margin-top: 3px;
+  }
+  .jobCount span {
+    font-size: 13px;
+  }
+  .vacancy,
+  .resumeLayout {
+    display: block;
+  }
+  .applyBox,
+  .resumeContext {
+    position: static;
+    margin: 0 0 22px;
+  }
+  .roleTop {
+    border: 0;
+    padding: 4px 0 22px;
+  }
+  .roleTop .roleFacts {
+    font-size: 15px;
+    gap: 9px 15px;
+  }
+  .roleTop h1 {
+    font-size: 32px;
+  }
+  .roleTop .jobBy {
+    font-size: 18px;
+  }
+  .backBar {
+    padding: 16px 0;
+  }
+  .jobShare {
+    padding: 0;
+    margin-top: 12px;
+    border: none;
+  }
+  .jobShare > span,
+  .applyBox .btn + p:not(.archiveNote) {
+    display: none;
+  }
+  .applyBox dl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .applyBox dl div {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .applyBox dl div + div {
+    margin: 0;
+  }
+  .jobBody section {
+    padding: 24px 0;
+  }
+  .jobBody section:first-child {
+    padding-top: 4px;
+  }
+  .jobText li,
+  .jobText p {
+    font-size: 16px;
+  }
+  .jobCard {
+    padding: 16px 18px 0;
+  }
+  .jobBody h2 {
+    font-size: 23px;
+    margin-bottom: 14px;
+  }
+  .jobDesk .btn {
+    font-size: 15px;
+  }
+  .jobsHeading p,
+  .editorHead p {
+    font-size: 16px;
+  }
+  .jobDesk .roleFacts {
+    font-size: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .companyDirectory {
+    grid-template-columns: 1fr;
+  }
+  .jobTabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--edge);
+  }
+  .jobTabs button {
+    border: 1px solid var(--edge);
+    background: white;
+    border-radius: 8px;
+    font-size: 14px;
+    justify-content: center;
+    line-height: 1.2;
+    text-align: center;
+    padding: 6px;
+    min-height: 41px;
+    margin: 0;
+  }
+  .jobTabs button:last-child {
+    grid-column: span 2;
+  }
+  .jobTabs [aria-pressed="true"] {
+    border-color: var(--blue);
+    background: #e8efff;
+  }
+  .jobCard h2 {
+    font-size: 22px;
+  }
+  .jobDesk .jobBy {
+    font-size: 16px;
+  }
+  .jobSearch {
+    padding: 0 11px;
+    gap: 7px;
+  }
+  .jobDesk .jobSearch input {
+    font-size: 16px;
+  }
+  .jobDesk h1 {
+    font-size: 30px;
+  }
+  .jobDesk .resumePaper {
+    padding: 17px;
+  }
+  .jobDesk .provider {
+    font-size: 16px;
+  }
+}
