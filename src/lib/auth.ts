@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import type { NextRequest, NextResponse } from "next/server";
-import { withDbRetry } from "./db";
+import { students } from "./students";
 
 export interface AuthUser {
   id: string;
@@ -56,18 +56,31 @@ function verifySignedToken(signed: string): string | null {
   return rawToken;
 }
 
-export function createSessionForUser(userId: string): {
-  cookieValue: string;
-  expiresAt: string;
-} {
+function digest(token: string) {
+  return crypto.createHash("sha256").update(token).digest("hex");
+}
+
+export async function createSessionForUser(
+  userId: string,
+  signup?: { name: string; email: string; phone: string; hash: string },
+) {
+  const sql = students();
   const rawToken = crypto.randomBytes(24).toString("hex");
-  const now = new Date();
-  const expiresAt = new Date(now.getTime() + SESSION_TTL_MS).toISOString();
-  withDbRetry((db) => {
-    db.prepare(
-      "INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
-    ).run(rawToken, userId, expiresAt, now.toISOString());
-  });
+  const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString();
+  const tokenHash = digest(rawToken);
+  if (signup) {
+    const inserted = await sql`
+    WITH created AS (
+      INSERT INTO future_minds.users(id,name,email,phone,password_hash)
+      VALUES(${userId},${signup.name},${signup.email},${signup.phone},${signup.hash})
+      ON CONFLICT(email) DO NOTHING RETURNING id
+    )
+    INSERT INTO future_minds.sessions(token_hash,user_id,expires_at)
+    SELECT ${tokenHash},id,${expiresAt} FROM created RETURNING user_id`;
+    if (!inserted.length) return null;
+  } else {
+    await sql`INSERT INTO future_minds.sessions(token_hash,user_id,expires_at) VALUES(${tokenHash},${userId},${expiresAt})`;
+  }
   return { cookieValue: signToken(rawToken), expiresAt };
 }
 
@@ -95,69 +108,30 @@ export function clearSessionCookie(res: NextResponse): void {
   });
 }
 
-export function revokeSessionToken(signedCookie: string | undefined): void {
-  if (!signedCookie) return;
-  const rawToken = verifySignedToken(signedCookie);
-  if (!rawToken) return;
-  withDbRetry((db) => {
-    db.prepare("DELETE FROM sessions WHERE token = ?").run(rawToken);
-  });
-}
-
-export function getUserFromCookieValue(
-  signedCookie: string | undefined,
-): AuthUser | null {
-  if (!signedCookie) return null;
-  const rawToken = verifySignedToken(signedCookie);
-  if (!rawToken) return null;
-
-  return withDbRetry((db) => {
-    const row = db
-      .prepare(
-        `SELECT u.id, u.name, u.email, u.role, u.goal, u.created_at, s.expires_at
-         FROM sessions s
-         JOIN users u ON u.id = s.user_id
-         WHERE s.token = ?`,
-      )
-      .get(rawToken) as
-      | {
-          id: string;
-          name: string;
-          email: string;
-          role: string;
-          goal: string;
-          created_at: string;
-          expires_at: string;
-        }
-      | undefined;
-
-    if (!row) return null;
-    if (new Date(row.expires_at).getTime() < Date.now()) {
-      db.prepare("DELETE FROM sessions WHERE token = ?").run(rawToken);
-      return null;
-    }
-
-    return {
-      id: row.id,
-      name: row.name,
-      email: row.email,
-      role: row.role,
-      goal: row.goal,
-      createdAt: row.created_at,
-    };
-  });
+export async function revokeSessionToken(signedCookie: string | undefined) {
+  const token = signedCookie && verifySignedToken(signedCookie);
+  if (token)
+    await students()`DELETE FROM future_minds.sessions WHERE token_hash=${digest(token)}`;
 }
 
 export async function getRequestSessionUser(
   req?: NextRequest,
 ): Promise<AuthUser | null> {
-  if (req) {
-    return getUserFromCookieValue(req.cookies.get(SESSION_COOKIE)?.value);
-  }
-  try {
-    const jar = await cookies();
-    return getUserFromCookieValue(jar.get(SESSION_COOKIE)?.value);
-  } catch {
-    return null;
-  }
+  const signed = (req?.cookies ?? (await cookies())).get(SESSION_COOKIE)?.value;
+  const token = signed && verifySignedToken(signed);
+  if (!token) return null;
+  const [user] = await students()`
+ SELECT u.id,u.name,u.email,u.created_at FROM future_minds.users u
+ JOIN future_minds.sessions s ON u.id=s.user_id
+ WHERE s.token_hash=${digest(token)} AND s.expires_at>now()`;
+  return user
+    ? {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: "mentee",
+        goal: "Placement preparation",
+        createdAt: user.created_at,
+      }
+    : null;
 }

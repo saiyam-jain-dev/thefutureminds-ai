@@ -1,6 +1,6 @@
 import { getRequestSessionUser } from "@/lib/auth";
 import { getOpening } from "@/lib/openings";
-import { withDbRetry } from "@/lib/db";
+import { increment } from "@/lib/students";
 import type { NextRequest } from "next/server";
 const fail = (error: string, status = 400) =>
   Response.json({ error }, { status });
@@ -25,17 +25,7 @@ export async function POST(req: NextRequest) {
   const groq = b.provider === "Groq";
   const key = groq ? process.env.GROQ_API_KEY : process.env.OPENROUTER_API_KEY;
   if (!key) return fail("Provider unavailable. Select another provider.", 503);
-  const count = withDbRetry((db) => {
-    db.exec(
-      "CREATE TABLE IF NOT EXISTS ai_quota (member TEXT PRIMARY KEY, day TEXT, requests INTEGER)",
-    );
-    const day = new Date().toISOString().slice(0, 10);
-    return db
-      .prepare(
-        "INSERT INTO ai_quota VALUES (?, ?, 1) ON CONFLICT(member) DO UPDATE SET day=excluded.day, requests=CASE WHEN day=excluded.day THEN requests+1 ELSE 1 END RETURNING requests",
-      )
-      .get(user.id, day)?.requests;
-  });
+  const count = await increment("draft:" + user.id, 86400);
   if (Number(count) > 5)
     return fail("Daily limit reached. Try again tomorrow.", 429);
   try {

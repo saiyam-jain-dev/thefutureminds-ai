@@ -3,6 +3,7 @@ import { getRequestSessionUser } from "@/lib/auth";
 import { getOpening } from "@/lib/openings";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { students } from "@/lib/students";
 import ResumeForm from "./resume";
 import { JobContent } from "../content";
 import { CompanyMark } from "../../bits";
@@ -15,10 +16,13 @@ export default async function Page({
   const { id } = await params;
   const job = await getOpening(id);
   if (!job || job.closed) notFound();
-  if (!(await getRequestSessionUser()))
+  const user = await getRequestSessionUser();
+  if (!user)
     redirect(
       "/login?next=" + encodeURIComponent("/jobs/" + job.id + "/tailor"),
     );
+  const [saved] =
+    await students()`SELECT content FROM future_minds.drafts WHERE user_id=${user.id} AND job_id=${job.id}`;
   return (
     <>
       <div className="backBar">
@@ -47,7 +51,7 @@ export default async function Page({
             <JobContent requirements value={job.eligibility} />
           </details>
         </aside>
-        <ResumeForm id={id} />
+        <ResumeForm id={id} initial={saved?.content || ""} />
       </div>
     </>
   );

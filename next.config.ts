@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   compress: true,
+  env: {
+    NEXT_PUBLIC_ACCOUNTS_READY: String(
+      Boolean(process.env.SESSION_SECRET && process.env.DATABASE_URL),
+    ),
+  },
   devIndicators: false,
   async redirects() {
     return [

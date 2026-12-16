@@ -69,7 +69,7 @@ export default async function Job(props: Props) {
                 Apply at {j.company}
                 <ArrowUpRight size={19} />
               </a>
-              {process.env.NODE_ENV === "development" && (
+              {process.env.NEXT_PUBLIC_ACCOUNTS_READY === "true" && (
                 <Link
                   className="btn outline"
                   href={"/jobs/" + j.id + "/tailor"}
@@ -78,7 +78,7 @@ export default async function Job(props: Props) {
                   Tailor resume for this role
                 </Link>
               )}
-              <p className={archive?"archiveNote":undefined}>
+              <p className={archive ? "archiveNote" : undefined}>
                 {archive
                   ? "This is an older listing. Confirm that the employer is still hiring."
                   : "Complete your application on the employer’s site."}

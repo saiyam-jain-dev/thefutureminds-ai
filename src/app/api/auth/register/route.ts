@@ -5,17 +5,18 @@ import {
   createSessionForUser,
   hashPassword,
 } from "@/lib/auth";
-import { withDbRetry } from "@/lib/db";
-import { getMentorEngine } from "@/lib/engine";
+import { allowAuth } from "@/lib/students";
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for") || "local";
-  if (!getMentorEngine().allowRate(`auth:${ip}`).allowed) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
-  }
-
+  if (!req.headers.get("content-type")?.startsWith("application/json"))
+    return NextResponse.json({ error: "Expected JSON." }, { status: 400 });
   try {
-    const body = await req.json();
+    if (!(await allowAuth(req, "register")))
+      return NextResponse.json(
+        { error: "Too many requests. Try again later." },
+        { status: 429 },
+      );
+    const body = await req.json().catch(() => ({}));
     const name = String(body.name || "").trim();
     const email = String(body.email || "")
       .trim()
@@ -48,28 +49,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const existing = withDbRetry((db) =>
-      db.prepare("SELECT id FROM users WHERE email = ?").get(email),
-    );
-    if (existing) {
+    const id = "usr_" + crypto.randomUUID();
+    const now = new Date().toISOString();
+    const session = await createSessionForUser(id, {
+      name,
+      email,
+      phone,
+      hash: hashPassword(password),
+    });
+    if (!session)
       return NextResponse.json(
         { error: "An account with this email already exists. Please sign in." },
         { status: 409 },
       );
-    }
-
-    const id = `usr_${crypto.randomBytes(8).toString("hex")}`;
-    const now = new Date().toISOString();
-    const passwordHash = hashPassword(password);
-
-    withDbRetry((db) => {
-      db.prepare(
-        `INSERT INTO users (id, name, email, password_hash, role, goal, created_at, phone)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).run(id, name, email, passwordHash, role, goal, now, phone);
-    });
-
-    const { cookieValue, expiresAt } = createSessionForUser(id);
+    const { cookieValue, expiresAt } = session;
     const res = NextResponse.json({
       ok: true,
       user: { id, name, email, role, goal, createdAt: now },
@@ -78,8 +71,8 @@ export async function POST(req: NextRequest) {
     return res;
   } catch {
     return NextResponse.json(
-      { error: "Invalid request payload" },
-      { status: 400 },
+      { error: "Account service temporarily unavailable." },
+      { status: 503 },
     );
   }
 }

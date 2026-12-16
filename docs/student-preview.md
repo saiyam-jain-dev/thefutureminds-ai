@@ -4,7 +4,9 @@ Run Node 22.13 or later, npm ci, npm run dev and npm run jobs:watch in a separat
 
 ## Local data
 
-The ignored data folder holds the SQLite accounts, password hashes, AI quotas and the employer archive. Browser storage holds planner tasks, submissions, job log and bookmarks. Set SESSION_SECRET in .env.local to a long random value to keep sessions across restarts. GROQ_API_KEY and OPENROUTER_API_KEY are server environment variables. The user chooses the provider and checks consent before a submission. The service limits each account to five attempts per UTC day. There is no mailing integration.
+Account data is in Neon Postgres. The ignored .env.local file contains the linked branch connection. Confirm NEON_BRANCH before writing data. Use a separate Neon branch for synthetic accounts. Run node --env-file=.env.local server/apply-schema.mjs BRANCH_NAME on a new database to create the future_minds schema. Set DATABASE_URL, SESSION_SECRET, GROQ_API_KEY and OPENROUTER_API_KEY in the production environment. Only the boolean account availability flag reaches client code.
+
+The job application log, planner, bookmarks and study progress stay in browser storage. The provider receives resume text after confirmation. Only an explicit save stores an edited draft in the account. Each account has five generation attempts per 24-hour window.
 
 ## Job publication
 
@@ -16,6 +18,6 @@ Share /jobs?jobid=ID or /jobs/ID. For a manually verified role, add a unique low
 
 The Vercel project for thefutureminds.ai is thefutureminds-sale. It uses the Next.js preset and default output directory. The GitHub workflow refreshes the public job-feed branch every six hours. Vercel reads it with a ten-minute cache and a bundled fallback. Keep all personal data out of the feed.
 
-Registration and resume generation are available only in local development. The production middleware pauses account routes, the legacy backend and resume APIs until hosted storage is ready. Run npm run report:users to export all registered accounts in the local database to reports/registrations.csv. This private export includes names, phone numbers, emails and registration dates. Account creation does not subscribe users to marketing.
+The production middleware keeps the legacy SQLite APIs offline. Open the Neon SQL editor on the production branch and run SELECT * FROM future_minds.registration_report ORDER BY created_at DESC to view all registrations. Run npm run report:users with the linked branch owner credentials to refresh reports/registrations.csv. This private export includes names, phone numbers, emails and registration dates. Account creation does not subscribe users to marketing.
 
 For the community page set WHATSAPP_COMMUNITY_URL and INSTAGRAM_COMMUNITY_URL when both channels are ready. Keep credentials out of source control. The course, recruiter lookup, playground, general compiler and automatic applications are outside this preview.

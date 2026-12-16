@@ -9,13 +9,16 @@
     "start:single": "next start -p 3001",
     "test": "playwright test --workers=1",
     "jobs:refresh": "node server/openings.mjs",
-    "report:users": "node server/report-users.mjs",
+    "report:users": "node --env-file=.env.local server/report-users.mjs",
     "jobs:watch": "node server/job-watch.mjs"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
+    "@neondatabase/serverless": "^1.2.2",
     "entities": "^9.0.0",
     "html-to-text": "^10.0.1",
     "lucide-react": "^0.511.0",

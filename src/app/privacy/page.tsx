@@ -5,14 +5,15 @@ export default function Privacy() {
       <div className="wrap read bodyPad">
         <small>The Future Minds</small>
         <h1>Your study data</h1>
-        {process.env.NODE_ENV === "development" && (
+        {process.env.NEXT_PUBLIC_ACCOUNTS_READY === "true" && (
           <section>
             <h2>Account and resume</h2>
             <p>
               We store your name, phone, email and password hash for your
               account. Resume text is sent to the provider you select only when
               you confirm sharing and generate a draft. Remove personal details
-              first.
+              first. When you choose Save to account, we store the draft for
+              that job until you delete it from My account.
             </p>
           </section>
         )}

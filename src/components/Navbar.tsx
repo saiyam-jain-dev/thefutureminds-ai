@@ -37,7 +37,7 @@ export function Navbar() {
   const router = useRouter();
   const [account, user] = useState(false);
   useEffect(() => {
-    if (process.env.NODE_ENV !== "development") return;
+    if (process.env.NEXT_PUBLIC_ACCOUNTS_READY !== "true") return;
     fetch("/api/auth/me", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => user(!!d.user))
@@ -73,7 +73,7 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-          {process.env.NODE_ENV === "development" ? (
+          {process.env.NEXT_PUBLIC_ACCOUNTS_READY === "true" ? (
             <Link
               className="btn accountLink"
               href={account ? "/account" : "/login"}

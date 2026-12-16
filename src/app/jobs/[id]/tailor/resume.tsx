@@ -1,13 +1,21 @@
 "use client";
 import { useState, useRef } from "react";
 import { Copy, Download, FilePenLine, ArrowRight } from "lucide-react";
-export default function ResumeForm({ id }: { id: string }) {
+export default function ResumeForm({
+  id,
+  initial,
+}: {
+  id: string;
+  initial: string;
+}) {
   const [busy, wait] = useState(false),
-    [draft, edit] = useState(""),
+    [draft, edit] = useState(initial),
+    [saved, record] = useState(initial),
+    [saving, send] = useState(false),
     [error, report] = useState(""),
     [provider, set] = useState("Groq"),
     [text, change] = useState(""),
-    [ready, preview] = useState(false),
+    [ready, preview] = useState(!!initial),
     [copied, notify] = useState("");
   const draftField = useRef<HTMLTextAreaElement>(null);
   return (
@@ -84,7 +92,7 @@ export default function ResumeForm({ id }: { id: string }) {
           <input type="checkbox" name="consent" required disabled={busy} />
           <span>
             Send this text and the job description to {provider} to generate my
-            draft. The Future Minds does not store this text.
+            draft. Only drafts you choose to save are stored in your account.
           </span>
         </label>
         {error && <p role="alert">{error}</p>}
@@ -121,14 +129,43 @@ export default function ResumeForm({ id }: { id: string }) {
             id="draft"
             rows={16}
             value={draft}
+            maxLength={20000}
             onChange={(e) => {
               edit(e.target.value);
               notify("");
             }}
           />
+          {error && <p role="alert">{error}</p>}
           <div className="editorActions">
-            <a
+            <button
+              disabled={saving || !draft.trim() || saved === draft}
               className="btn"
+              onClick={async () => {
+                send(true);
+                report("");
+                const r = await fetch("/api/drafts/" + id, {
+                  method: "PUT",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ draft }),
+                }).catch(() => null);
+                send(false);
+                if (r?.ok) record(draft);
+                else
+                  report(
+                    "Could not save the draft. Download it before leaving this page.",
+                  );
+              }}
+            >
+              {saving
+                ? "Saving…"
+                : saved === draft
+                  ? "Saved to account"
+                  : saved
+                    ? "Update saved draft"
+                    : "Save to account"}
+            </button>
+            <a
+              className="btn outline"
               href={
                 "data:text/plain;charset=utf-8," + encodeURIComponent(draft)
               }
@@ -155,7 +192,7 @@ export default function ResumeForm({ id }: { id: string }) {
             </button>
             <button className="textLink" onClick={() => preview(false)}>
               <FilePenLine size={17} />
-              Edit original
+              New input
             </button>
           </div>
         </section>

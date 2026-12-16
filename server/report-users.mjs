@@ -1,13 +1,14 @@
-import { DatabaseSync } from "node:sqlite";
+import { neon } from "@neondatabase/serverless";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const db = new DatabaseSync("data/thefutureminds.db", { readOnly: true });
-const rows = db
-  .prepare(
-    "SELECT name,email,phone,created_at FROM users ORDER BY created_at DESC",
-  )
-  .all();
-db.close();
+const sql = neon(process.env.DATABASE_URL);
+const rows =
+  await sql`SELECT name,email,phone,created_at FROM future_minds.registration_report ORDER BY created_at DESC`.catch(
+    () => {
+      console.error("Unable to read registrations.");
+      process.exit(1);
+    },
+  );
 function quote(value) {
   const cell = String(value ?? "")
     .replace(/[\r\n]/g, " ")
